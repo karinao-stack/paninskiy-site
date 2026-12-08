@@ -1,2 +1,2 @@
 User-agent: *
-Disallow: /marco-rossa-3d/
+Disallow: /

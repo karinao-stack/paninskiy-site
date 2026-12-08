@@ -1,670 +1,557 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PANINSKIY Digital Lab — цифровая зуботехническая лаборатория</title>
-<meta name="description" content="Цифровая зуботехническая лаборатория для врачей-стоматологов и клиник. Ортопедия, ортодонтия, навигационная хирургия.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3D-примерочная Марко Росса</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- шрифт не задерживает страницу, если Google недоступен -->
 <style>
-  /* Дизайн-система: PANINSKIY_design_system_and_handoff.docx */
-  :root{
-    --white:#FFFFFF;
-    --bg-light:#F3F8FA;
-    --bg-extra:#EDF6F8;
-    --navy:#0A4E6D;
-    --navy-deep:#073D57;
-    --text:#173F51;
-    --muted:#718894;
-    --turq:#56C8D7;
-    --line:#DCE9ED;
-    --btn-line:#A8D9E1;
-
-    --container:1312px;
-    --pad:64px;
-    --section:104px;
-    --card-r:24px;
-    --photo-r:28px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;scroll-behavior:smooth}
-  body{font-family:'Manrope',sans-serif;font-weight:400;font-size:16px;line-height:27px;color:var(--text);background:var(--white)}
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  .container{max-width:calc(var(--container) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
-  section{padding:var(--section) 0}
-  .bg-light{background:var(--bg-light)}
-
-  /* типографика */
-  .eyebrow{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
-  .h1{font-size:61px;line-height:66px;font-weight:300;letter-spacing:-.02em;color:var(--navy)}
-  .h2{font-size:44px;line-height:53px;font-weight:300;color:var(--navy);margin-top:34px}
-  .h3{font-size:22px;line-height:29px;font-weight:500;color:var(--navy)}
-  .lead{font-size:18px;line-height:28px;font-weight:300;color:var(--muted)}
-  .card-text{font-size:13px;line-height:20px;color:var(--muted)}
-  .caption{font-size:11px;line-height:16px;color:var(--muted)}
-  .accent-line{width:72px;height:2px;background:var(--turq);border-radius:2px}
-
-  /* кнопки */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;transition:background .2s}
-  .btn-primary{background:var(--navy);color:#fff}
-  .btn-primary:hover{background:var(--navy-deep)}
-  .btn-secondary{background:#fff;border:1px solid var(--btn-line);color:var(--navy)}
-  .btn-secondary:hover{background:var(--bg-light)}
-  .btn:focus-visible,.tab:focus-visible{outline:2px solid var(--turq);outline-offset:2px}
-  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
-
-  /* карточки */
-  .card{background:#fff;border:1px solid var(--line);border-radius:var(--card-r);padding:28px}
-  .card.tinted{background:var(--bg-light)}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--turq);display:inline-block}
-  .list{list-style:none;display:grid;gap:14px;margin-top:28px}
-  .list li{position:relative;padding-left:16px;font-size:13px;line-height:20px;color:var(--muted)}
-  .list li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--turq);transform:rotate(45deg)}
-  .num{font-size:11px;line-height:16px;color:var(--turq);font-weight:500;letter-spacing:.06em}
-
-  /* заголовок раздела: слева заголовок, справа вводный текст */
-  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:52px}
-  .sec-head .lead{max-width:580px;padding-bottom:8px}
-
-  /* ШАПКА */
-  header{height:82px;border-bottom:1px solid var(--line);background:#fff}
-  header .container{height:100%;display:flex;align-items:center;gap:40px}
-  .logo img{height:62px}
-  nav{display:flex;gap:28px;font-size:14px;line-height:20px;color:var(--text)}
-  nav a:hover{color:var(--navy)}
-  .head-right{margin-left:auto;display:flex;align-items:center;gap:24px}
-  .head-phone{font-size:14px;font-weight:600;color:var(--navy)}
-  .head-right .btn{height:38px;padding:0 18px}
-  .burger{display:none;width:44px;height:44px;border:0;background:none;flex-direction:column;justify-content:center;gap:5px;align-items:center;margin-left:auto}
-  .burger span{display:block;width:22px;height:1.5px;background:var(--navy)}
-
-  /* ПЕРВЫЙ ЭКРАН */
-  .hero{padding:32px 40px 0}
-  .hero-panel{max-width:1360px;margin:0 auto;border-radius:38px;border:1px solid var(--line);background:linear-gradient(135deg,#FBFDFD 0%,#EEF7F9 100%);padding:96px 72px 46px;position:relative;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1fr 520px;align-items:center}
-  .hero .eyebrow{color:var(--muted);letter-spacing:.16em}
-  .hero .h1{margin-top:28px}
-  .hero .accent-line{margin:28px 0 30px}
-  .hero-sub{font-size:18px;line-height:28px;font-weight:400;color:var(--muted);max-width:360px}
-  .hero-dirs{font-size:14px;line-height:20px;color:var(--muted);margin:22px 0 28px}
-  .hero-art{position:relative;height:540px}
-  .hero-art .ring{position:absolute;right:0;top:0;width:520px;height:520px;border-radius:50%;border:1px solid rgba(86,200,215,.28)}
-  .hero-art .tooth{position:absolute;left:50%;top:6px;transform:translateX(-50%);height:530px;width:330px;overflow:hidden}
-  .hero-art .tooth img{height:100%;max-width:none}
-  .hero-art .vert{position:absolute;right:28px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:center;font-size:11px;letter-spacing:.3em;color:var(--muted);white-space:nowrap;right:-40px}
-  .facts{margin-top:44px;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:var(--card-r);display:grid;grid-template-columns:repeat(4,1fr)}
-  .fact{padding:30px 24px 30px 24px;position:relative}
-  .fact+.fact:before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:1px;background:var(--line)}
-  .fact b{display:flex;align-items:center;gap:10px;font-size:17px;line-height:24px;font-weight:400;color:var(--navy)}
-  .fact span{display:block;margin:8px 0 0 18px;font-size:12px;line-height:18px;color:var(--muted)}
-
-  /* О ЛАБОРАТОРИИ */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px}
-  .about-text p{font-size:16px;line-height:27px;font-weight:300;color:var(--text);margin-top:22px;max-width:520px}
-  .about-text .mini{width:230px;margin:26px 0 0 auto;mix-blend-mode:multiply}
-  .adv{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .adv .card{min-height:178px;background:var(--bg-light)}
-  .adv .h3{font-size:18px;line-height:24px;margin:22px 0 10px}
-
-  /* ВИДЫ РАБОТ */
-  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .services .card{min-height:330px}
-  .services .h3{margin-top:22px}
-  .services .card.accent{background:#E8F5F7;border-color:#D3ECF0}
-
-  /* ЦИФРОВОЙ ПРОТОКОЛ */
-  .protocol{background:var(--navy-deep);color:#fff}
-  .protocol .eyebrow{color:#8FD8E6}
-  .protocol .h2{color:#fff}
-  .protocol .lead{color:#A7C3D0}
-  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
-  .step-top{display:flex;align-items:center;gap:10px}
-  .step-top i{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #56C8D7;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#fff}
-  .step-top:after{content:"";flex:1;height:1px;background:rgba(86,200,215,.35)}
-  .step:last-child .step-top:after{display:none}
-  .step h3{font-size:16px;line-height:22px;font-weight:500;margin-top:26px}
-  .step p{font-size:12px;line-height:18px;color:#A7C3D0;margin-top:14px;max-width:210px}
-
-  /* ТЕХНОЛОГИИ */
-  .tech-grid{display:grid;grid-template-columns:522px 1fr;gap:64px;align-items:center}
-  .tech-visual{background:var(--bg-light);border:1px solid var(--line);border-radius:30px;height:610px;padding:22px;display:flex;flex-direction:column;justify-content:center;position:relative}
-  .tech-visual img{mix-blend-mode:multiply}
-  .tech-visual .caption{position:absolute;left:34px;bottom:38px;letter-spacing:.08em;text-transform:uppercase}
-  .eq{margin-top:48px;border-top:1px solid var(--line)}
-  .eq div{display:grid;grid-template-columns:270px 1fr;padding:26px 0;border-bottom:1px solid var(--line)}
-  .eq b{font-size:18px;line-height:24px;font-weight:500;color:var(--navy)}
-  .eq span{font-size:13px;line-height:20px;color:var(--muted)}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-  .chip{background:var(--bg-extra);color:var(--navy);border-radius:999px;padding:8px 16px;font-size:13px;line-height:18px;font-weight:500}
-
-  /* ИСХОДНЫЕ ДАННЫЕ */
-  .inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .inputs .card{min-height:198px}
-  .inputs .h3{font-size:18px;line-height:24px;margin:30px 0 14px}
-
-  /* НАШИ РАБОТЫ — три варианта для согласования с клиентом */
-  .variant-band{background:var(--navy-deep);color:#fff;text-align:center;font-size:13px;line-height:16px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:15px 20px}
-  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
-  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;height:42px;padding:0 18px;font:500 13px/18px 'Manrope',sans-serif;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-  .tab small{font-size:11px;color:var(--muted);font-weight:400}
-  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-  .tab.active small{color:#A7C3D0}
-  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .cat-grid[hidden],.gallery-wrap[hidden]{display:none}
-  .cat{background:#fff;border:1px solid var(--line);border-radius:var(--card-r);padding:10px;cursor:pointer;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
-  .cat:hover{border-color:var(--btn-line);box-shadow:0 10px 30px rgba(10,78,109,.06)}
-  .cat .ph{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#111}
-  .cat .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-  .cat:hover .ph img{transform:scale(1.03)}
-  .cat .cap{display:flex;flex-direction:column;flex:1;padding:16px 8px 6px}
-  .cat .cap b{font-size:14px;line-height:20px;font-weight:500;color:var(--navy)}
-  .cat .cap span{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:20px;font-size:11px;line-height:16px;color:var(--muted)}
-  .cat .cap i{font-style:normal;color:var(--turq);font-size:14px}
-  .cat-cta{border-radius:var(--card-r);background:var(--bg-light);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-  .cat-cta .h3{font-weight:400}
-  .cat-cta p{font-size:13px;line-height:20px;color:var(--muted);margin-top:12px}
-  .gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:22px}
-  .gallery-head .card-text{max-width:520px;text-align:right}
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .gallery figure{background:#fff;border:1px solid var(--line);border-radius:var(--card-r);padding:10px}
-  .gallery figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px}
-
-  /* 2 — тёмная галерея: тёмный фон фото становится частью панели */
-  .v2 .works-body{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);border-radius:38px;padding:30px 30px 34px}
-  .v2 .panel-eyebrow{color:#8FD8E6;margin:4px 0 24px 2px}
-  .v2 .cat{background:transparent;border:0;padding:0}
-  .v2 .cat:hover{box-shadow:none}
-  .v2 .cat .ph{border-radius:20px}
-  .v2 .cat .cap{padding:16px 2px 4px}
-  .v2 .cat .cap b{color:#fff}
-  .v2 .cat .cap span{color:#A7C3D0}
-  .v2 .cat-cta{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
-  .v2 .cat-cta .h3{color:#fff}.v2 .cat-cta p{color:#A7C3D0}
-  .v2 .cat-cta .btn{background:#fff;color:var(--navy)}
-  .v2 .gallery-head .h3{color:#fff}.v2 .gallery-head .card-text{color:#A7C3D0}
-  .v2 .gallery figure{background:transparent;border:0;padding:0}
-
-  /* 3 — редакционная сетка: крупная обложка + миниатюры */
-  .v3 .cat-grid{grid-template-columns:1.12fr 1fr 1fr}
-  .v3 .cat.big{grid-row:span 4;padding:12px}
-  .v3 .cat.big .ph{aspect-ratio:auto;flex:1;min-height:460px}
-  .v3 .cat.big .cap{flex:none;padding:26px 12px 10px}
-  .v3 .cat.big .cap .eyebrow{color:var(--turq);font-size:11px;margin-bottom:10px}
-  .v3 .cat.big .cap b{font-size:22px;line-height:29px;font-weight:400}
-  .v3 .cat.big .cap span{padding-top:40px}
-  .v3 .cat:not(.big) .ph{aspect-ratio:16/10}
-  .v3 .cat:not(.big) .cap{padding:12px 6px 4px}
-  .v3 .cat:not(.big) .cap b{font-size:12px;line-height:17px}
-  .v3 .cat:not(.big) .cap span{padding-top:10px}
-  .v3 .cat-cta{grid-column:2 / 4;flex-direction:row;align-items:center;padding:22px 26px}
-  .v3 .cat-cta p{margin-top:6px}
-  .v3 + section{border-top:1px solid var(--line)}
-
-  /* КАК НАЧАТЬ */
-  .start-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px}
-  .start-text .lead{margin-top:24px;color:var(--text);font-size:16px;line-height:27px}
-  .urgent{margin-top:140px;max-width:490px}
-  .urgent .h3{font-size:18px;line-height:24px;margin-bottom:12px}
-  .start-grid .btn{margin-top:36px}
-  .steps-v{list-style:none;counter-reset:s}
-  .steps-v li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-bottom:1px solid var(--line)}
-  .steps-v li:first-child{padding-top:4px}
-  .steps-v li:before{content:counter(s,decimal-leading-zero);font-size:11px;line-height:24px;color:var(--turq);font-weight:500}
-  .steps-v b{display:block;font-size:18px;line-height:24px;font-weight:500;color:var(--navy)}
-  .steps-v span{display:block;font-size:12px;line-height:18px;color:var(--muted);margin-top:8px}
-
-  /* ВОПРОСЫ */
-  .faq{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .faq details{background:var(--bg-light);border:1px solid var(--line);border-radius:var(--card-r);padding:26px 24px}
-  .faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;cursor:pointer;font-size:15px;line-height:22px;font-weight:500;color:var(--navy)}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary:after{content:"+";color:var(--muted);font-weight:300;font-size:20px}
-  .faq details[open] summary:after{content:"–"}
-  .faq p{font-size:12px;line-height:19px;color:var(--muted);margin-top:14px}
-
-  /* КОНТАКТЫ */
-  .contact-panel{background:#fff;border:1px solid var(--line);border-radius:38px;padding:58px 40px 58px 40px;display:grid;grid-template-columns:1fr 1fr 290px;align-items:center;gap:24px}
-  .contact-panel .h2{margin-top:30px}
-  .phone{font-size:38px;line-height:46px;font-weight:300;color:var(--navy);margin-top:52px;display:block}
-  .cinfo{display:grid;grid-template-columns:146px 1fr;gap:16px 0;margin-top:26px;font-size:13px;line-height:20px}
-  .cinfo dt{color:var(--muted)}
-  .cinfo dd{color:var(--text);font-weight:500}
-  .todo{color:#C27A1D!important}
-  .contact-panel .chat{mix-blend-mode:multiply}
-
-  footer{padding:20px 0 34px}
-  footer .container{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
-  footer img{height:80px}
-  footer a{color:var(--navy);font-weight:500}
-
-  /* 3D-ПРИМЕРОЧНАЯ: на компьютере окно на странице, на телефоне карточка -> отдельная страница primerochnaya.html */
-  .tryon{padding:var(--section) 0}
-  .t-frame{border:1px solid var(--line);border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 20px 60px rgba(10,78,109,.08)}
-  .t-frame iframe{display:block;width:100%;height:min(880px,calc(100vh - 60px));min-height:640px;border:0}
-  .t-poster{display:none}
-  .t-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:13px;line-height:20px;color:var(--muted)}
-  .t-link{color:var(--navy);font-weight:500}
-  .lnk{color:var(--navy);font-weight:500;border-bottom:1px solid var(--btn-line)}
-  .tryon + .protocol{margin-top:0}
-  @media (max-width:767px){
-    .t-frame{display:none}
-    .t-poster{display:block;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg-light)}
-    .t-poster img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#111}
-    .t-poster div{padding:20px}
-    .t-poster p{font-size:13px;line-height:20px;color:var(--muted);margin:6px 0 16px}
-    .t-poster .btn{width:100%}
-    .t-foot .t-link{display:none}
-  }
-  /* ПЛАНШЕТ */
-  @media (max-width:1199px){
-    :root{--pad:40px}
-    nav{display:none}.burger{display:flex}.head-right{display:none}
-    header{position:relative;z-index:20}
-    header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:8px var(--pad) 16px;box-shadow:0 20px 40px rgba(10,78,109,.08)}
-    header.open nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
-    header.open nav a:last-child{border-bottom:0}
-    .hero-grid,.about-grid,.tech-grid,.start-grid,.sec-head{grid-template-columns:1fr}
-    .hero-art{height:420px}.hero-art .ring{width:400px;height:400px;left:50%;transform:translateX(-50%)}
-    .services,.cat-grid{grid-template-columns:1fr 1fr}
-    .steps{grid-template-columns:1fr 1fr 1fr}
-    .contact-panel{grid-template-columns:1fr}
-    .urgent{margin-top:40px}
-  }
-
-  /* ТЕЛЕФОН */
-  @media (max-width:767px){
-    :root{--pad:20px;--section:68px;--card-r:20px;--photo-r:22px}
-    body{font-size:15px;line-height:24px}
-    .h1{font-size:40px;line-height:46px}
-    .h2{font-size:31px;line-height:38px;margin-top:25px}
-    .h3{font-size:20px;line-height:27px}
-    .lead{font-size:15px;line-height:23px}
-    .card-text,.list li{font-size:12px;line-height:19px}
-    .eyebrow{font-size:10px;line-height:15px}
-    .btn{height:48px;font-size:13px;line-height:18px}
-    .card{padding:20px}
-    header{height:70px}.logo img{height:52px}
-    .hero{padding:16px 12px 0}
-    .hero-panel{border-radius:28px;padding:36px 20px 24px}
-    .hero .h1{margin-top:22px}
-    .hero-sub{font-size:15px;line-height:23px}
-    .hero .btn-row{flex-direction:column}.hero .btn{width:100%}
-    .hero-art{height:300px;margin-top:20px}.hero-art .ring,.hero-art .vert{display:none}
-    .hero-art .tooth{height:290px;width:180px}
-    .facts{grid-template-columns:1fr 1fr;background:none;border:0;margin-top:10px}
-    .fact{padding:14px 10px 14px 0}.fact+.fact:before{display:none}
-    .fact b{font-size:14px}
-    .about-grid{gap:34px}.about-text .mini{display:none}
-    .adv,.services,.inputs,.faq{grid-template-columns:1fr}
-    .inputs{grid-template-columns:1fr 1fr;gap:12px}
-    .adv .card,.services .card,.inputs .card{min-height:0}
-    .steps{grid-template-columns:1fr;gap:0}
-    .step{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding-bottom:26px;position:relative}
-    .step-top{grid-row:span 3}.step-top:after{display:none}
-    .step h3{margin-top:8px}.step p{margin-top:6px}
-    .step:not(:last-child):after{content:"";position:absolute;left:20px;top:44px;bottom:4px;width:1px;background:rgba(86,200,215,.35)}
-    .tech-visual{height:auto;padding:30px 12px 60px}
-    .eq div{grid-template-columns:1fr;gap:6px;padding:18px 0}
-    .sec-head{margin-bottom:28px;gap:14px}
-    .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1) 24px;padding:0 var(--pad)}
-    .tab{flex:none}
-    .cat-grid,.v3 .cat-grid{grid-template-columns:1fr 1fr;gap:12px}
-    .cat{padding:6px;border-radius:18px}.cat .ph{border-radius:14px}
-    .cat .cap{padding:10px 4px 4px}.cat .cap b,.v3 .cat:not(.big) .cap b{font-size:12px;line-height:16px}
-    .cat .cap span{padding-top:10px}
-    .cat-cta,.v3 .cat-cta{grid-column:1 / -1;padding:22px;flex-direction:column;align-items:stretch}
-    .v2 .works-body{padding:18px 14px 20px;border-radius:28px;margin:0 -8px}
-    .v3 .cat.big{grid-column:1 / -1;grid-row:auto}
-    .v3 .cat.big .ph{min-height:0;aspect-ratio:4/3}
-    .v3 .cat.big .cap b{font-size:18px;line-height:24px}.v3 .cat.big .cap span{padding-top:16px}
-    .gallery{grid-template-columns:1fr;gap:12px}
-    .gallery-head{display:block}.gallery-head .card-text{text-align:left;margin-top:8px}
-    .urgent{margin-top:28px}
-    .contact-panel{padding:30px 20px;border-radius:28px}
-    .phone{font-size:30px;margin-top:24px}
-    .cinfo{grid-template-columns:110px 1fr}
-    .contact-panel .btn-row .btn{flex:1}
-    .contact-panel .chat{width:180px;margin:0 auto}
-    footer .container{flex-direction:column;gap:10px;text-align:center}
-  }
+:root{ --navy:#0A4E6D; --turq:#56C8D7; --muted:#5F7886; --line:#DCE9ED; --bg:#F3F8FA; --card:#fff; --err:#C8162A }
+*{ box-sizing:border-box; margin:0; padding:0 }
+[hidden]{ display:none !important }
+body{ font-family:Manrope, Arial, sans-serif; color:var(--navy); background:var(--bg); -webkit-font-smoothing:antialiased }
+.wrap{ max-width:1180px; margin:0 auto; padding:28px 16px 40px }
+header{ margin-bottom:22px } header img{ height:46px }
+h1{ font-weight:500; font-size:clamp(26px,4vw,38px); line-height:1.1; letter-spacing:-.01em }
+.lead{ color:var(--muted); margin:8px 0 22px; font-size:16px; line-height:1.5; max-width:660px }
+.grid{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:24px; align-items:start }
+.stage{ position:sticky; top:16px; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:14px }
+.view{ position:relative; border-radius:16px; overflow:hidden; aspect-ratio:1/1;
+  background:radial-gradient(120% 90% at 50% 38%, #2A3238 0%, #151A1E 55%, #0B0D0F 100%) }
+.view canvas{ width:100%; height:100%; display:block; touch-action:pan-y; cursor:grab } /* вверх-вниз пальцем листается страница, вбок — крутится модель */
+.view canvas:active{ cursor:grabbing }
+.ld{ position:absolute; inset:0; display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center; color:#9FB3BD; font-size:14px }
+.ld i{ width:160px; height:4px; border-radius:4px; background:#2B353B; overflow:hidden; display:block }
+.ld i b{ display:block; height:100%; width:0; background:var(--turq); transition:width .2s }
+.hint{ position:absolute; left:12px; bottom:10px; color:#B9C8CF; font-size:12px; opacity:.85; pointer-events:none }
+.side{ display:none; position:absolute; bottom:34px; color:#B9C8CF; font-size:10px; letter-spacing:.12em; text-transform:uppercase; opacity:.55; pointer-events:none }
+.view.pics .side{ display:block }  /* подписи половинок нужны только на шаге «Картинки» */
+.side.l{ left:12px } .side.r{ right:12px }
+.vbtns{ position:absolute; right:10px; top:10px; display:flex; gap:6px }
+.vbtns button{ border:0; border-radius:10px; padding:7px 10px; font:600 12px Manrope, Arial; color:#E6EEF1; background:rgba(255,255,255,.12); backdrop-filter:blur(6px); cursor:pointer }
+.vbtns button.on{ background:rgba(86,200,215,.35) }
+.vbtns button.full{ display:flex; align-items:center; gap:5px }
+.vbtns svg{ width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round }
+/* развёрнуто: на весь экран модель и рядом панель выбора, всё меняется прямо здесь */
+.grid.big{ position:fixed; inset:0; z-index:40; gap:0; grid-template-columns:minmax(0,1fr) 440px; background:var(--bg) }
+.grid.big .stage{ position:relative; top:0; height:100vh; height:100dvh; margin:0; padding:0; border:0; border-radius:0; box-shadow:none }
+.grid.big .view{ height:100%; aspect-ratio:auto; border-radius:0 }
+.grid.big .sum{ display:none }
+.grid.big .panel{ height:100vh; height:100dvh; overflow:auto; border-radius:0; border:0; border-left:1px solid var(--line) }
+.grid.big .steps{ position:sticky; top:-20px; z-index:3; margin:-20px -20px 18px; padding:10px 16px; border-radius:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:none }
+.grid.big .steps button.on{ background:var(--bg) }
+.grid.big .heroes{ max-height:none }
+.fsum{ display:none; position:absolute; left:50%; bottom:40px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); text-align:center; color:#DCE7EC; font-size:14px; line-height:1.5; pointer-events:none }
+.fsum b{ color:#fff; font-weight:600 }
+.view.big .fsum{ display:block } .view.big .side{ bottom:auto; top:62px }
+body.noscroll{ overflow:hidden }
+/* крупный просмотр картинки */
+.lb{ position:fixed; inset:0; z-index:50; background:rgba(8,20,28,.72); display:flex; align-items:center; justify-content:center; padding:16px }
+.lb-card{ position:relative; background:#fff; border-radius:24px; padding:22px; width:min(440px, 100%); max-height:100%; overflow:auto; text-align:center }
+.lb-card img{ display:block; width:100%; height:min(50vh, 360px); object-fit:contain; margin:6px 0 14px; border-radius:16px }
+.lb-n{ font-size:20px; font-weight:600 }
+.lb-s{ font-size:13px; color:var(--muted); margin:2px 0 8px }
+.lb-b{ display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.lb-b .b{ padding:12px 10px; font-size:14px } .lb-b .w{ grid-column:1 / -1 }
+.lb-x{ position:absolute; right:10px; top:10px; width:38px; height:38px; border-radius:50%; border:0; background:var(--bg); color:var(--navy); font-size:22px; line-height:1 }
+.lb-nav{ position:absolute; top:44%; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--navy); font-size:22px; line-height:1 }
+.lb-nav.p{ left:10px } .lb-nav.n{ right:10px }
+.sum{ margin-top:12px; padding:2px 4px; font-size:14px; line-height:1.55; color:var(--muted) }
+.sum b{ color:var(--navy); font-weight:600 }
+button{ font:inherit; cursor:pointer }
+.b{ border:0; border-radius:12px; padding:12px 18px; font-weight:600; font-size:15px; background:var(--navy); color:#fff }
+.b.o{ background:#fff; color:var(--navy); border:1.5px solid var(--line) }
+.panel{ background:var(--card); border:1px solid var(--line); border-radius:24px; padding:20px }
+.steps{ display:flex; gap:4px; margin-bottom:20px; background:var(--bg); border-radius:12px; padding:4px }
+.steps button{ flex:1; border:0; background:none; padding:10px 4px; border-radius:9px; text-align:center; color:var(--muted); font-size:14px; font-weight:600 }
+.steps button i, .steps .n{ display:none }
+.steps button.on{ background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(10,78,109,.15) }
+.step h2{ font-size:22px; font-weight:600; margin-bottom:6px }
+.step .sub{ color:var(--muted); font-size:14px; line-height:1.5; margin-bottom:16px }
+.step h3{ font-size:15px; font-weight:600; margin:18px 0 10px }
+.nav{ display:flex; gap:10px; margin-top:24px; padding-top:18px; border-top:1px solid var(--line) }
+.nav .b{ flex:1 } .nav .b.o{ flex:0 0 auto }
+.field{ display:block; font-size:14px; color:var(--muted) }
+.field input{ display:block; width:100%; margin-top:6px; border:1.5px solid var(--line); border-radius:12px; padding:13px 14px; font:500 17px Manrope, Arial; color:var(--navy); outline:none }
+.field input:focus{ border-color:var(--turq) }
+.field.bad input{ border-color:var(--err) }
+.err{ color:var(--err); font-size:13px; margin-top:6px }
+h3 .mut{ font-size:12px; font-weight:500; color:var(--muted); margin-left:6px }
+.field small{ font-size:12px; opacity:.8 }
+.who{ background:var(--card); border:1px solid var(--line); border-radius:24px; padding:18px 20px; margin-bottom:20px }
+.who-f{ display:grid; grid-template-columns:1fr 1fr auto; gap:14px; align-items:end }
+.who-f .b{ padding:14px 22px }
+.who-s{ display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:15px; color:var(--muted) }
+.who-s b{ color:var(--navy); font-size:18px; font-weight:600; margin-left:6px } .who-s em{ font-style:normal }
+.who-s .same{ margin:0 }
+.who.done{ padding:12px 20px }
+.grid.locked .panel > :not(.lockmsg){ opacity:.35; pointer-events:none; filter:grayscale(.4) }
+.lockmsg{ display:none; background:#FFF7E6; color:#8A5A00; border-radius:12px; padding:10px 14px; font-size:14px; margin-bottom:14px }
+.grid.locked .lockmsg{ display:block }
+.send{ width:100%; margin-top:16px; padding:15px 18px; font-size:16px }
+.sent{ margin-top:12px; background:#ECF8EF; color:#1E5B33; border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.5 }
+.acts .same{ margin-top:0 }
+.seg{ display:flex; background:var(--bg); border-radius:12px; padding:4px; gap:4px; margin-bottom:6px }
+.seg button{ flex:1; border:0; background:transparent; padding:9px 8px; border-radius:9px; font-weight:600; color:var(--muted); font-size:14px }
+.seg button.on{ background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(10,78,109,.15) }
+.sw{ display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:6px }
+.sw button{ border:2px solid transparent; background:none; border-radius:14px; padding:6px 2px; display:flex; flex-direction:column; align-items:center; gap:5px; font-size:12px; color:var(--navy) }
+.sw button i{ width:42px; height:42px; border-radius:50%; display:block; box-shadow:inset 0 -6px 10px rgba(0,0,0,.22), inset 0 6px 8px rgba(255,255,255,.35) }
+.sw button i.clear{ box-shadow:inset 0 0 0 1px #B9CCD3, inset 0 -6px 10px rgba(0,0,0,.08), inset 0 6px 8px rgba(255,255,255,.6) }
+.sw button.on{ border-color:var(--turq); background:#F0FAFC }
+.rb{ display:flex; align-items:center; gap:14px; background:var(--bg); border-radius:14px; padding:14px; font-size:14px; line-height:1.5; color:var(--muted) }
+.rb i{ flex:0 0 52px; height:52px; border-radius:50%; display:block }
+.tog{ display:flex; align-items:center; gap:12px; font-size:15px; cursor:pointer; user-select:none }
+.tog input{ display:none }
+.tog .s{ width:46px; height:28px; border-radius:20px; background:#C9D7DD; position:relative; transition:.2s; flex:0 0 auto }
+.tog .s::after{ content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:.2s; box-shadow:0 1px 3px rgba(0,0,0,.2) }
+.tog input:checked + .s{ background:var(--turq) }
+.tog input:checked + .s::after{ left:21px }
+.pick{ display:flex; gap:8px; margin-bottom:12px }
+.pick button{ flex:1; display:flex; align-items:center; gap:10px; border:2px solid var(--line); background:#fff; border-radius:14px; padding:8px 10px; text-align:left; font-size:13px; color:var(--muted) }
+.pick button b{ display:block; color:var(--navy); font-size:14px }
+.pick button img, .pick button .ph{ width:40px; height:40px; object-fit:contain; flex:0 0 40px; border-radius:10px; background:var(--bg) }
+.pick button.on{ border-color:var(--turq); background:#F0FAFC }
+.heroes{ display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:8px; max-height:360px; overflow:auto; padding:2px 4px 2px 2px }
+.heroes button{ border:2px solid var(--line); background:#fff; border-radius:14px; padding:5px 4px 4px; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:12px; font-weight:600; color:var(--muted) }
+.heroes button img{ width:46px; height:46px; object-fit:contain; display:block }
+.heroes button.none{ justify-content:center; font-size:11px; line-height:1.2; text-align:center }
+.heroes button.on{ border-color:var(--turq); background:#F0FAFC; color:var(--navy) }
+.same{ margin-top:12px; border:0; background:none; color:var(--navy); font-weight:600; font-size:14px; text-decoration:underline; text-underline-offset:3px }
+.final{ background:var(--bg); border-radius:14px; padding:6px 14px }
+.final div{ display:grid; grid-template-columns:110px 1fr; gap:10px; padding:10px 0; font-size:14px; line-height:1.45 }
+.final div + div{ border-top:1px solid var(--line) }
+.final span{ color:var(--muted) } .final b{ font-weight:600 }
+.acts{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px }
+.note{ font-size:13px; color:var(--muted); margin-top:16px; line-height:1.5 }
+.toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--navy); color:#fff; padding:10px 16px; border-radius:12px; font-size:14px; opacity:0; transition:.25s; pointer-events:none; z-index:60 }
+.toast.on{ opacity:1; transform:translateX(-50%) }
+@media (max-width:820px){
+  .grid{ grid-template-columns:1fr; gap:14px }
+  .stage{ top:0; border-radius:0 0 20px 20px; margin:0 -16px; padding:8px 16px 10px; z-index:2; box-shadow:0 6px 16px rgba(10,78,109,.08) }
+  .view{ aspect-ratio:auto; height:min(38vh, calc(100vw - 32px)) }
+  .sum{ margin-top:6px; font-size:13px }
+  .panel{ padding:16px } .heroes{ max-height:none }
+  .step h2{ font-size:20px }
+  .final div{ grid-template-columns:90px 1fr }
+  .who-f{ grid-template-columns:1fr } .who{ padding:16px }
+  .steps button{ font-size:13px; padding:9px 2px }
+  .grid.big{ display:flex; flex-direction:column }
+  .grid.big .stage{ flex:0 0 46%; height:auto }
+  .grid.big .view{ height:100% !important }
+  .grid.big .panel{ flex:1 1 auto; height:auto; min-height:0; border-left:0; border-top:1px solid var(--line); padding:16px }
+  .grid.big .steps{ top:-16px; margin:-16px -16px 14px; padding:8px 10px }
+  .seg button{ font-size:13px; padding:9px 4px }
+}
 </style>
-</head>
-<body>
-
-<header>
-  <div class="container">
-    <a class="logo" href="#"><img src="img/logo.png" alt="PANINSKIY Digital Lab"></a>
-    <nav>
-      <a href="#about">О лаборатории</a>
-      <a href="#services">Виды работ</a>
-      <a href="#tech">Технологии</a>
-      <a href="#works">Наши работы</a>
-      <a href="#tryon">3D-примерочная</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <div class="head-right">
-      <a class="btn btn-secondary" href="#contacts">Связаться</a>
-    </div>
-    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head><body>
+<div class="wrap">
+<header><img src="logo.png" alt="PANINSKIY"></header>
+<h1>Примерочная аппарата Марко Росса</h1>
+<p class="lead">Объёмная модель настоящего аппарата из лаборатории. Впишите пациента, выберите цвета и картинки и отправьте заявку.</p>
+<form class="who" id="who" autocomplete="off">
+  <div class="who-f">
+    <label class="field" id="fPat">Фамилия пациента<input id="pat" placeholder="Например, Иванов"></label>
+    <label class="field">Врач и клиника <small>необязательно</small><input id="doc" placeholder="Например, Петрова, «Улыбка»"></label>
+    <button class="b" id="start" type="submit">Начать примерку</button>
   </div>
-</header>
-
-<section class="hero" style="padding-bottom:0">
-  <div class="hero-panel">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Для врачей и клиник</div>
-        <h1 class="h1">Цифровая<br>зуботехническая<br>лаборатория</h1>
-        <div class="accent-line"></div>
-        <p class="hero-sub">Делаем конструкции для стоматологов и клиник</p>
-        <p class="hero-dirs">Ортопедия · Ортодонтия · Навигационная хирургия</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#contacts">Связаться <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary" href="#services">Виды работ</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <div class="ring"></div>
-        <div class="tooth"><img src="img/logo.png" alt=""></div>
-        <div class="vert">PANINSKIY DIGITAL LAB</div>
-      </div>
+  <div class="err" id="patErr" hidden>Впишите фамилию пациента</div>
+  <div class="who-s" hidden><span>Пациент <b id="wPat"></b><em id="wDoc"></em></span><button class="same" type="button" id="edit">Изменить</button></div>
+</form>
+<div class="grid locked" id="grid">
+  <div class="stage">
+    <div class="view" id="view">
+      <div class="ld" id="ld"><span>Загружаем модель…</span><i><b id="bar"></b></i></div>
+      <div class="side l">Правая сторона</div><div class="side r">Левая сторона</div>
+      <div class="vbtns"><button class="full" id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Развернуть</span></button></div>
+      <div class="fsum" id="fsum"></div>
+      <div class="hint">Поверните пальцем вбок · два пальца — приблизить</div>
     </div>
-    <div class="facts">
-      <div class="fact"><b><i class="dot"></i>С 2018 года</b><span>работаем по цифровому протоколу</span></div>
-      <div class="fact"><b><i class="dot"></i>Medit · Exocad</b><span>сканирование и моделирование</span></div>
-      <div class="fact"><b><i class="dot"></i>2 станка</b><span>мокрая и сухая фрезеровка</span></div>
-      <div class="fact"><b><i class="dot"></i>Сложные случаи</b><span>обсуждаем с врачом до начала работы</span></div>
-    </div>
+    <div class="sum" id="sum"></div>
   </div>
-</section>
+  <div class="panel">
+    <div class="steps" id="steps"></div>
 
-<section id="about">
-  <div class="container about-grid">
-    <div class="about-text">
-      <h2 class="h2" style="margin-top:0">О лаборатории</h2>
-      <p>PANINSKIY Digital Lab — цифровая зуботехническая лаборатория. С 2018 года работаем по цифровому протоколу.</p>
-      <p>Сканируем, моделируем и фрезеруем у себя. СЛП и фрезеровку балок делают партнёры.</p>
-      <p>Сложные случаи обсуждаем с врачом до начала работы.</p>
-      <img class="mini" src="img/icon_lab.jpg" alt="">
-    </div>
-    <div class="adv">
-      <div class="card"><i class="dot"></i><h3 class="h3">Сканирование</h3><p class="card-text">Сканер Medit. Сканируем оттиски и гипсовые модели.</p></div>
-      <div class="card"><i class="dot"></i><h3 class="h3">Моделирование</h3><p class="card-text">Exocad и HyperDent.</p></div>
-      <div class="card"><i class="dot"></i><h3 class="h3">Фрезеровка</h3><p class="card-text">Два станка: мокрый для премиллов, сухой для циркония и PMMA.</p></div>
-      <div class="card"><i class="dot"></i><h3 class="h3">Согласование</h3><p class="card-text">Конструкцию и материал обсуждаем с врачом.</p></div>
-    </div>
+    <div class="lockmsg">Сначала впишите фамилию пациента вверху</div>
+    <section class="step" data-s="1">
+      <h2>Цвет лапок</h2>
+      <p class="sub">Лапки — металлические кольца на зубах с отростками, которые держат базис. Винт в центре остаётся стальным.</p>
+      <div class="sw" id="swPaw"></div>
+    </section>
+
+    <section class="step" data-s="2" hidden>
+      <h2>Цвет базиса</h2>
+      <p class="sub">Базис — две пластмассовые половинки. Можно сделать один цвет, разные цвета на правой и левой половинке или радугу.</p>
+      <div class="seg" id="mode"><button data-m="1">Один цвет</button><button data-m="2">Два цвета</button><button data-m="r">Радуга</button></div>
+      <div id="m1"><h3>Цвет</h3><div class="sw" id="sw1"></div></div>
+      <div id="m2" hidden><h3>Правая половинка <small class="mut">на модели слева</small></h3><div class="sw" id="swR"></div><h3>Левая половинка <small class="mut">на модели справа</small></h3><div class="sw" id="swL"></div></div>
+      <div id="mr" hidden><h3>Радуга</h3><div class="rb"><i id="rbChip"></i><span>Цвета палитры переливаются по обеим половинкам. Выбирать цвет не нужно.</span></div></div>
+      <h3>Блёстки</h3>
+      <label class="tog"><input type="checkbox" id="gl" checked><span class="s"></span><span>С блёстками</span></label>
+    </section>
+
+    <section class="step" data-s="3" hidden>
+      <h2>Картинки</h2>
+      <p class="sub">На каждую половинку можно поставить свою картинку. Стороны указаны как у пациента: на модели его левая половинка справа.</p>
+      <div class="pick" id="pick"></div>
+      <div class="heroes" id="heroes"></div>
+      <button class="same" id="same"></button>
+    </section>
+
+    <section class="step" data-s="4" hidden>
+      <h2>Заявка</h2>
+      <p class="sub">Проверьте и отправьте. Вместе с текстом уйдёт картинка аппарата.</p>
+      <div class="final" id="final"></div>
+      <button class="b send" id="send">Отправить заявку</button>
+      <div class="sent" id="sent" hidden></div>
+      <div class="acts"><button class="same" id="copy">Скопировать текст</button><button class="same" id="save">Скачать картинку</button><button class="same" id="again">Новый пациент</button></div>
+    </section>
+
+    <div class="nav"><button class="b o" id="back" hidden>Назад</button><button class="b" id="next">Перейти к заявке</button></div>
+    <p class="note">Модель сделана по файлам настоящего аппарата. Оттенок пластмассы и металла, размер картинки в готовой работе могут немного отличаться. Подходит ли аппарат ребёнку, решает врач-ортодонт.</p>
   </div>
-</section>
+</div>
+</div>
+<div class="lb" id="lb" hidden><div class="lb-card">
+  <button class="lb-x" id="lbX" aria-label="Закрыть">×</button>
+  <div class="lb-n" id="lbN"></div><div class="lb-s">номер как в памятке</div>
+  <button class="lb-nav p" id="lbP" aria-label="Предыдущая">‹</button><button class="lb-nav n" id="lbNx" aria-label="Следующая">›</button>
+  <img id="lbI" alt="">
+  <div class="lb-b"><button class="b o" data-to="R">На правую</button><button class="b o" data-to="L">На левую</button><button class="b o w" data-to="LR">На обе половинки</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './lib/OrbitControls.js';
+import { DecalGeometry } from './lib/DecalGeometry.js';
+import { RoomEnvironment } from './lib/RoomEnvironment.js';
 
-<section id="services" class="bg-light">
-  <div class="container">
-    <div class="sec-head">
-      <div><h2 class="h2" style="margin-top:0">Виды работ</h2></div>
-    </div>
-    <div class="services">
-      <div class="card"><div class="num">01</div><h3 class="h3">Ортопедия</h3><ul class="list"><li>Эстетические реставрации</li><li>Безметалловые конструкции</li><li>Вкладки и одиночные коронки</li><li>Абатменты</li><li>Условно-съёмные протезы</li><li>Съёмные протезы, в том числе бюгельные</li></ul></div>
-      <div class="card"><div class="num">02</div><h3 class="h3">Ортодонтия</h3><ul class="list"><li>Аппараты по цифровому протоколу</li><li>Расширяющие аппараты, в том числе из титана</li><li><a class="lnk" href="#tryon">Аппарат Марко Росса: 3D-примерочная →</a></li><li>Элайнеры</li></ul></div>
-      <div class="card"><div class="num">03</div><h3 class="h3">Навигационная хирургия</h3><ul class="list"><li>Хирургические шаблоны</li><li>Немедленная нагрузка</li><li>Отсроченная нагрузка</li></ul></div>
-      <div class="card"><div class="num">04</div><h3 class="h3">Сплинты и каппы</h3><ul class="list"><li>Сплинты</li><li>Ночные каппы</li><li>Спортивные каппы</li></ul></div>
-      <div class="card"><div class="num">05</div><h3 class="h3">Детские циркониевые коронки</h3><ul class="list"><li>Коронки разных размеров</li></ul></div>
-      <div class="card accent"><div class="num">06</div><h3 class="h3">Сложный случай</h3><ul class="list"><li>Обсудим до препарирования</li><li>Согласуем конструкцию и материал</li></ul></div>
-    </div>
-  </div>
-</section>
+const COLORS = [["red", "Красный", "красная", "#C8162A"], ["pink", "Розовый", "розовая", "#E64E9C"], ["purple", "Фиолетовый", "фиолетовая", "#7A3CC4"], ["blue", "Синий", "синяя", "#1A47C8"], ["lightblue", "Голубой", "голубая", "#3FB2EA"], ["green", "Зелёный", "зелёная", "#22A048"], ["yellow", "Жёлтый", "жёлтая", "#F2C21A"], ["clear", "Прозрачный", "прозрачная", "#E4F1F4"]], HEROES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54], RAINBOW = ["#C8162A", "#F08A1C", "#F2C21A", "#22A048", "#3FB2EA", "#1A47C8", "#7A3CC4", "#E64E9C"], PAWS = [["silver", "Серебряный", "серебряные", "#D3D8DD"], ["gold", "Золотой", "золотые", "#E2B04A"], ["purple", "Фиолетовый", "фиолетовые", "#8C55D6"], ["blue", "Синий", "синие", "#3A6BE0"], ["pink", "Розовый", "розовые", "#E862AE"]];
+const STEPS = ['Лапки', 'Базис', 'Картинки', 'Заявка'];
+const fresh = () => ({ ready:false, step:1, pat:'', doc:'', paw:'silver', mode:'1', c1:'red', cL:'red', cR:'blue', glitter:true, side:'L', heroL:0, heroR:18 });
+let st = fresh();
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const col = k => COLORS.find(c => c[0] === k), paw = k => PAWS.find(c => c[0] === k);
+const ball = h => `background:radial-gradient(circle at 35% 30%, color-mix(in srgb, ${h} 55%, white), ${h} 55%, color-mix(in srgb, ${h} 55%, black))`;
+const rbGrad = `conic-gradient(from 200deg, ${RAINBOW.join(', ')}, ${RAINBOW[0]})`;
+const num = n => String(n).padStart(2, '0');
 
-<section class="tryon" id="tryon">
-  <div class="container">
-    <div class="sec-head">
-      <div><div class="eyebrow">Аппарат Марко Росса</div><h2 class="h2">3D-примерочная</h2></div>
-    </div>
-    <div class="t-frame"><iframe id="tFrame" data-src="marco-rossa-3d/" title="3D-примерочная аппарата Марко Росса"></iframe></div>
-    <a class="t-poster" href="primerochnaya.html">
-      <img src="img/marco/work_two.jpg" alt="Аппарат Марко Росса: половинки разного цвета с блёстками">
-      <div>
-        <span class="btn btn-primary">Открыть примерочную <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <div class="t-foot">
-      <span>Аппарат назначает ортодонт.</span>
-      <a class="t-link" href="primerochnaya.html">Открыть на отдельной странице →</a>
-    </div>
-  </div>
-</section>
+// ---------- интерфейс ----------
+$('#steps').innerHTML = STEPS.map((t, i) => `<button data-s="${i + 1}"><i></i><span class="n">${i + 1}. </span>${t}</button>`).join('');
+function swatches(el, list, key){
+  el.innerHTML = list.map(([k, n, , h]) => `<button data-k="${k}" aria-label="${n}"><i class="${k === 'clear' ? 'clear' : ''}" style="${ball(h)}"></i>${n}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.k; render(); };
+}
+swatches($('#swPaw'), PAWS, 'paw'); swatches($('#sw1'), COLORS, 'c1'); swatches($('#swL'), COLORS, 'cL'); swatches($('#swR'), COLORS, 'cR');
+$('#rbChip').style.background = rbGrad;
+$('#heroes').innerHTML = `<button class="none" data-h="0">Без<br>картинки</button>` +
+  HEROES.map(n => `<button data-h="${n}"><img src="h/${num(n)}.webp" alt="" loading="lazy">${n}</button>`).join('');
+// нажатие на картинку открывает её крупно; оттуда ставим на нужную половинку
+let lbN = 0;
+function openLb(n){ lbN = n; $('#lbI').src = `h/big/${num(n)}.webp`; $('#lbN').textContent = `№ ${n}`;
+  $$('#lb [data-to]').forEach(b => b.classList.toggle('o', b.dataset.to !== st.side)); $('#lb').hidden = false; document.body.classList.add('noscroll'); }
+const isBig = () => $('#grid').classList.contains('big');
+function closeLb(){ $('#lb').hidden = true; if (!isBig()) document.body.classList.remove('noscroll'); }
+$('#heroes').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = +b.dataset.h;
+  if (!n){ st['hero' + st.side] = 0; render(); return; } openLb(n); };
+$('#lb').onclick = e => { if (e.target.id === 'lb' || e.target.id === 'lbX') closeLb(); };
+$('#lb .lb-b').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  for (const s of b.dataset.to) st['hero' + s] = lbN;
+  if (b.dataset.to.length === 1) st.side = b.dataset.to; render(); closeLb();
+  toast(b.dataset.to === 'LR' ? `№ ${lbN} на обеих половинках` : `№ ${lbN} на ${b.dataset.to === 'L' ? 'левой' : 'правой'} половинке`); };
+const stepLb = d => { const i = HEROES.indexOf(lbN); openLb(HEROES[(i + d + HEROES.length) % HEROES.length]); };
+$('#lbP').onclick = () => stepLb(-1); $('#lbNx').onclick = () => stepLb(1);
+addEventListener('keydown', e => { if (!$('#lb').hidden){ if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') stepLb(-1); if (e.key === 'ArrowRight') stepLb(1); }
+  else if (e.key === 'Escape' && isBig()) toggleBig(false); });
+$('#pick').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.side = b.dataset.side; render(); };
+$('#same').onclick = () => { const o = st.side === 'L' ? 'R' : 'L'; st['hero' + o] = st['hero' + st.side]; render(); toast('Готово: картинки одинаковые'); };
+$('#mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.mode = b.dataset.m; render(); };
+$('#gl').onchange = e => { st.glitter = e.target.checked; render(); };
+// пациент вверху: без фамилии примерка закрыта
+const who = $('#who');
+$('#pat').oninput = e => { st.pat = e.target.value; $('#patErr').hidden = true; $('#fPat').classList.remove('bad'); };
+$('#doc').oninput = e => { st.doc = e.target.value; };
+who.onsubmit = e => {
+  e.preventDefault();
+  if (!st.pat.trim()){ $('#patErr').hidden = false; $('#fPat').classList.add('bad'); $('#pat').focus(); return; }
+  st.ready = true; render();
+  if (innerWidth <= 820) $('#grid').scrollIntoView({ block:'start', behavior:'smooth' });
+};
+$('#edit').onclick = () => { st.ready = false; render(); $('#pat').focus(); };
+$('#steps').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) goTo(+b.dataset.s); };
+$('#next').onclick = () => goTo(4);
+$('#again').onclick = () => { st = fresh(); reached = 1; $('#pat').value = ''; $('#doc').value = ''; $('#gl').checked = true; $('#sent').hidden = true; render(); scrollTo({ top:0 }); $('#pat').focus(); };
+let reached = 1;
+function goTo(s){
+  st.step = s; reached = Math.max(reached, s); render();
+  if (s === 3) setView('top', false); else if (!touched) setView('rock', false);  // на «Картинках» — вид сверху, на других шагах снова покачивается
+  if (isBig()) $('.panel').scrollTop = 0;
+  else if (innerWidth <= 820) scrollTo({ top: $('.panel').getBoundingClientRect().top + scrollY - $('.stage').offsetHeight - 10 });
+}
+function go(d){ goTo(Math.min(4, Math.max(1, st.step + d))); }
 
-<section class="protocol">
-  <div class="container">
-    <div class="sec-head">
-      <div><h2 class="h2" style="margin-top:0">Как проходит работа</h2></div>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="step-top"><i>1</i></div><h3>Исходные данные</h3><p>Получаем сканы, оттиски или модели</p></div>
-      <div class="step"><div class="step-top"><i>2</i></div><h3>Моделирование</h3><p>Проектируем конструкцию в Exocad</p></div>
-      <div class="step"><div class="step-top"><i>3</i></div><h3>Согласование</h3><p>Обсуждаем конструкцию и материал с врачом</p></div>
-      <div class="step"><div class="step-top"><i>4</i></div><h3>Изготовление</h3><p>Фрезеруем и обрабатываем конструкцию</p></div>
-      <div class="step"><div class="step-top"><i>5</i></div><h3>Проверка</h3><p>Проверяем работу перед выдачей</p></div>
-    </div>
-  </div>
-</section>
+const heroTxt = n => n ? `№ ${n}` : 'без картинки';
+function lines(){
+  const p = paw(st.paw)[2];
+  let base = st.mode === 'r' ? 'радуга' : st.mode === '2' ? `правая половинка ${col(st.cR)[2]}, левая ${col(st.cL)[2]}` : col(st.c1)[1].toLowerCase();
+  base += st.glitter ? ', с блёстками' : ', без блёсток';
+  const pics = st.heroL === st.heroR ? (st.heroL ? `№ ${st.heroL} на обеих половинках` : 'без картинок') : `правая ${heroTxt(st.heroR)}, левая ${heroTxt(st.heroL)}`;
+  const L = [['Пациент', st.pat.trim() || '—']]; if (st.doc.trim()) L.push(['Врач', st.doc.trim()]);
+  return L.concat([['Лапки', p], ['Базис', base], ['Картинки', pics]]);
+}
+const orderText = () => 'Заявка: аппарат Марко Росса\n' + lines().map(([a, b]) => `${a}: ${b}`).join('\n');
+const fileName = () => 'Марко_Росса_' + (st.pat.trim() || 'заявка').replace(/[^\wа-яё]+/gi, '_') + '.png';
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); }
+async function copyText(){
+  try { await navigator.clipboard.writeText(orderText()); return true; }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($('#final')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return false; }
+}
+function download(blob){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(); a.click(); }
+const pngBlob = () => new Promise(r => exportCanvas().toBlob(r));
+$('#copy').onclick = async () => toast(await copyText() ? 'Текст заявки скопирован' : 'Текст выделен — скопируйте его');
+// отправка: на телефоне открывается «Поделиться» (мессенджер, почта) с картинкой и текстом;
+// на компьютере картинка скачивается, текст копируется, и мы подсказываем, куда их вставить
+$('#send').onclick = async () => {
+  const blob = await pngBlob(), file = new File([blob], fileName(), { type:'image/png' });
+  if (navigator.canShare && navigator.canShare({ files:[file] })){
+    try { await navigator.share({ files:[file], text:orderText(), title:'Заявка: аппарат Марко Росса' }); return; }
+    catch(e){ if (e.name === 'AbortError') return; }
+  }
+  download(blob); const ok = await copyText();
+  $('#sent').hidden = false;
+  $('#sent').innerHTML = `<b>Картинка скачана${ok ? ', текст заявки скопирован' : ''}.</b> Откройте чат с лабораторией, вставьте текст и приложите картинку из папки «Загрузки».`;
+};
 
-<section id="tech">
-  <div class="container tech-grid">
-    <div class="tech-visual">
-      <img src="img/icon_tech.jpg" alt="Цифровое сканирование зуба">
-      <div class="caption">Сканирование · моделирование · фрезеровка</div>
-    </div>
-    <div>
-      <h2 class="h2" style="margin-top:0">Оборудование</h2>
-      <div class="eq">
-        <div><b>Сканер Medit</b><span>Сканирование оттисков и моделей</span></div>
-        <div><b>Exocad и HyperDent</b><span>Моделирование</span></div>
-        <div><b>Мокрый станок</b><span>Фрезеровка премиллов</span></div>
-        <div><b>Сухой станок</b><span>Фрезеровка циркония и PMMA</span></div>
-      </div>
-      <div class="chips"><span class="chip">Цирконий</span><span class="chip">PMMA</span><span class="chip">Премиллы</span><span class="chip">Титан</span></div>
-    </div>
-  </div>
-</section>
+// ---------- 3D ----------
+const view = $('#view');
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+renderer.domElement.style.touchAction = 'pan-y';  // OrbitControls ставит 'none': тогда на телефоне свайп по модели не листает страницу
+controls.enableDamping = true; controls.dampingFactor = .08; controls.enablePan = false;
+controls.minDistance = 70; controls.maxDistance = 320; controls.rotateSpeed = .8;
+// модель нельзя перевернуть: наклон и поворот только в пределах красивых видов
+controls.minPolarAngle = Math.PI / 2 - .6; controls.maxPolarAngle = Math.PI / 2 + .6; controls.minAzimuthAngle = -1; controls.maxAzimuthAngle = 1;
+const key = new THREE.DirectionalLight(0xffffff, 1.6); scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfeaff, .6); scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2622, .55));
+const root = new THREE.Group(); scene.add(root);
 
-<section class="bg-light">
-  <div class="container">
-    <div class="sec-head">
-      <div><h2 class="h2" style="margin-top:0">Что можно передать в работу</h2></div>
-    </div>
-    <div class="inputs">
-      <div class="card"><div class="num">01</div><h3 class="h3">Цифровые файлы</h3><p class="card-text">STL и другие форматы</p></div>
-      <div class="card"><div class="num">02</div><h3 class="h3">Оптические оттиски</h3><p class="card-text">Интраоральное сканирование</p></div>
-      <div class="card"><div class="num">03</div><h3 class="h3">Физические оттиски</h3><p class="card-text">Слепки</p></div>
-      <div class="card"><div class="num">04</div><h3 class="h3">Гипсовые модели</h3><p class="card-text">Сканируем у себя</p></div>
-    </div>
-  </div>
-</section>
+async function loadMesh(name, onp){
+  const buf = await (await fetch(`m/${name}.bin`)).arrayBuffer(); onp();
+  const dv = new DataView(buf), nv = dv.getUint32(0, true), nf = dv.getUint32(4, true);
+  const h = new Float32Array(buf, 8, 6), q = new Uint16Array(buf, 32, nv * 3);
+  const pos = new Float32Array(nv * 3);
+  for (let i = 0; i < nv * 3; i += 3){ pos[i] = h[0] + q[i] * h[3]; pos[i+1] = h[1] + q[i+1] * h[4]; pos[i+2] = h[2] + q[i+2] * h[5]; }
+  const off = 32 + nv * 6, idx = new Uint32Array(buf.slice(off, off + nf * 12));
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+  g.computeVertexNormals(); return g;
+}
 
-<div class="variant-band">Вариант 1 — светлое паспарту</div>
-<section class="works v1" id="works">
-  <div class="container">
-    <div class="sec-head">
-      <div><h2 class="h2" style="margin-top:0">Наши работы</h2></div>
-    </div>
-    <div class="tabs" role="tablist"></div>
-    <div class="works-body">
-      <div class="cat-grid"></div>
-      <div class="gallery-wrap" hidden>
-        <div class="gallery-head"><h3 class="h3 g-title"></h3><p class="card-text g-desc"></p></div>
-        <div class="gallery"></div>
-      </div>
-    </div>
-  </div>
-</section>
+const matModel = new THREE.MeshStandardMaterial({ color:0xEADCC2, roughness:.82, metalness:0, envMapIntensity:.55, side:THREE.DoubleSide });
+// ровный край гипсовой модели: пиксели за плавным контуром (маска сверху) не рисуются
+const MASK = {"lo": [-40, -33], "size": [82, 70]}, maskTex = new THREE.TextureLoader().load('m/mask.png');
+maskTex.generateMipmaps = false; maskTex.minFilter = THREE.LinearFilter;  // без уменьшенных копий: на телефоне край не «съедается»
+matModel.precision = 'highp';  // на телефонах иначе край считается грубо и появляются дырки
+matModel.onBeforeCompile = sh => {
+  sh.uniforms.uMask = { value:maskTex }; sh.uniforms.uMaskBox = { value:new THREE.Vector4(MASK.lo[0], MASK.lo[1], MASK.size[0], MASK.size[1]) };
+  sh.vertexShader = 'varying vec2 vMk;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMk = position.xy;');
+  sh.fragmentShader = 'uniform sampler2D uMask; uniform vec4 uMaskBox; varying vec2 vMk;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>',
+    '#include <clipping_planes_fragment>\n if (texture2D(uMask, (vMk - uMaskBox.xy) / uMaskBox.zw).r < .5) discard;');
+};
+const matScrew = new THREE.MeshStandardMaterial({ color:0xC9CFD5, roughness:.24, metalness:1, envMapIntensity:1.1 });
+const matPaw = new THREE.MeshStandardMaterial({ color:0xC9CFD5, roughness:.26, metalness:1, envMapIntensity:1.15 });
 
-<div class="variant-band">Вариант 2 — тёмная галерея</div>
-<section class="works v2">
-  <div class="container">
-    <div class="sec-head">
-      <div><h2 class="h2" style="margin-top:0">Наши работы</h2></div>
-    </div>
-    <div class="tabs" role="tablist"></div>
-    <div class="works-body">
-      <div class="cat-grid"></div>
-      <div class="gallery-wrap" hidden>
-        <div class="gallery-head"><h3 class="h3 g-title"></h3><p class="card-text g-desc"></p></div>
-        <div class="gallery"></div>
-      </div>
-    </div>
-  </div>
-</section>
+// пластмасса базиса; радуга — перелив цветов палитры прямо в шейдере
+const rbU = { uRainbow:{ value:0 }, uTime:{ value:0 } };
+const rbCols = RAINBOW.map(h => new THREE.Color(h));
+const glslPal = `vec3 rbPal(float t){ t = fract(t) * ${RAINBOW.length}.; int i = int(floor(t)); float f = smoothstep(0., 1., fract(t)); vec3 a, b;
+  ${rbCols.map((c, i) => `if (i == ${i}){ a = vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)}); b = vec3(${rbCols[(i + 1) % rbCols.length].r.toFixed(4)}, ${rbCols[(i + 1) % rbCols.length].g.toFixed(4)}, ${rbCols[(i + 1) % rbCols.length].b.toFixed(4)}); }`).join('\n  ')}
+  return mix(a, b, f); }`;
+function acrylic(){
+  const m = new THREE.MeshPhysicalMaterial({ color:0xC8162A, roughness:.12, metalness:0, clearcoat:1, clearcoatRoughness:.04,
+    transparent:true, opacity:.96, envMapIntensity:.9, emissive:0x000000, specularIntensity:.8 });
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, rbU);
+    sh.vertexShader = 'varying vec3 vRbPos;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRbPos = position;');
+    sh.fragmentShader = 'uniform float uRainbow; uniform float uTime; varying vec3 vRbPos;\n' + glslPal + '\n' + sh.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\n vec3 rbC = rbPal(vRbPos.x * .028 + vRbPos.y * .02 - uTime * .07); if (uRainbow > .5) diffuseColor.rgb = rbC;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n if (uRainbow > .5) totalEmissiveRadiance = rbC * .18;');
+  };
+  return m;
+}
+const matL = acrylic(), matR = acrylic();
+let baseL, baseR, glitterPts;
+const decals = { L:null, R:null }, spot = {};
 
-<div class="variant-band">Вариант 3 — редакционная сетка</div>
-<section class="works v3 bg-light">
-  <div class="container">
-    <div class="sec-head">
-      <div><h2 class="h2" style="margin-top:0">Наши работы</h2></div>
-    </div>
-    <div class="tabs" role="tablist"></div>
-    <div class="works-body">
-      <div class="cat-grid"></div>
-      <div class="gallery-wrap" hidden>
-        <div class="gallery-head"><h3 class="h3 g-title"></h3><p class="card-text g-desc"></p></div>
-        <div class="gallery"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="start" class="bg-light">
-  <div class="container start-grid">
-    <div class="start-text">
-      <h2 class="h2" style="margin-top:0">Как начать работу</h2>
-      <a class="btn btn-primary" href="#contacts">Связаться</a>
-    </div>
-    <ol class="steps-v">
-      <li><div><b>Написать нам</b><span>В сообщения группы ВКонтакте</span></div></li>
-      <li><div><b>Описать случай</b><span>Какая конструкция нужна и какие есть особенности</span></div></li>
-      <li><div><b>Договориться</b><span>О сроках и стоимости</span></div></li>
-      <li><div><b>Передать материалы</b><span>Файлы, оттиски или модели</span></div></li>
-      <li><div><b>Получить работу</b><span>В согласованный срок</span></div></li>
-    </ol>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <h2 class="h2" style="margin:0 0 52px">Вопросы</h2>
-    <div class="faq">
-      <details open><summary>С какими оттисками вы работаете?</summary><p>С цифровыми файлами, оптическими и физическими оттисками, гипсовыми моделями.</p></details>
-      <details open><summary>Можно ли обсудить сложный случай заранее?</summary><p>Да, лучше до препарирования.</p></details>
-      <details open><summary>Какие сроки изготовления?</summary><p>Зависят от конструкции и объёма работы. Срок называем заранее.</p></details>
-      <details open><summary>Все этапы выполняются у вас?</summary><p>Сканирование, моделирование и фрезеровка — у нас. СЛП и фрезеровку балок делают партнёры.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="contacts" class="bg-light">
-  <div class="container">
-    <div class="contact-panel">
-      <div>
-        <h2 class="h2" style="margin-top:0">Контакты</h2>
-        <span class="phone todo">Телефон уточнить</span>
-        <dl class="cinfo">
-          <dt>Город</dt><dd>Сыктывкар</dd>
-          <dt>Адрес</dt><dd class="todo">уточнить</dd>
-          <dt>Часы работы</dt><dd class="todo">уточнить</dd>
-          <dt>ВКонтакте</dt><dd><a href="https://vk.com/paninskydl" target="_blank" rel="noopener">vk.com/paninskydl</a></dd>
-        </dl>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="https://vk.com/paninskydl" target="_blank" rel="noopener">Написать ВКонтакте</a>
-      </div>
-      <img class="chat" src="img/icon_chat.jpg" alt="">
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <img src="img/logo.png" alt="PANINSKIY Digital Lab">
-    <span>Цифровая зуботехническая лаборатория · Сыктывкар</span>
-    <a href="primerochnaya.html">3D-примерочная</a>
-  </div>
-</footer>
-
-<script>
-  // Работы по видам: папка «Фотографии работ», первое фото — обложка вкладки
-  const WORKS = [
-    {id:'crowns', title:'Полноанатомические циркониевые коронки', desc:'Материал: цирконий · цифровое моделирование, сухая фрезеровка', photos:['img_8700','img_8709']},
-    {id:'bar',    title:'Циркониевая конструкция на титановой балке', desc:'Цирконий на титановой балке · балка выполнена партнёрами', photos:['img_8952','img_8906','img_8947','img_8886','img_8940','img_8926','img_8881']},
-    {id:'guides', title:'Хирургические шаблоны', desc:'Навигационные шаблоны по цифровому плану, согласованному с врачом', photos:['img_8597','img_8671','img_8673','img_8675','img_8972','img_8975']},
-    {id:'ortho',  title:'Ортодонтические конструкции', desc:'Аппараты по цифровому протоколу, в том числе расширяющие', photos:['img_8808','img_8505','img_8507','img_8800']},
-    {id:'bugel',  title:'Бюгельные протезы', desc:'Материал: уточнить', photos:['img_8733','img_8717','img_8720','img_87321']},
-    {id:'pmma',   title:'Временные конструкции из PMMA', desc:'Материал: PMMA · сухая фрезеровка', photos:['img_8489','img_8490','img_8496']},
-    {id:'kids',   title:'Детские циркониевые коронки', desc:'Материал: цирконий · коронки разных размеров', photos:['img_8566','img_8571','img_8581','img_8588']},
-  ];
-  const src = (w,p) => `img/works/${w.id}/${p}.jpg`;
-  const total = WORKS.reduce((s,w)=>s+w.photos.length,0);
-  const short = t => t.replace('Полноанатомические циркониевые коронки','Циркониевые коронки').replace('Циркониевая конструкция на титановой балке','Конструкции на балке');
-
-  // Каждый вариант блока «Наши работы» работает сам по себе: свои вкладки и своя галерея
-  document.querySelectorAll('.works').forEach(sec => {
-    const tabs = sec.querySelector('.tabs'), grid = sec.querySelector('.cat-grid'),
-          wrap = sec.querySelector('.gallery-wrap'), gal = sec.querySelector('.gallery');
-    const isV3 = sec.classList.contains('v3');
-
-    const addTab = (id, label, n) => {
-      const b = document.createElement('button');
-      b.className = 'tab'; b.setAttribute('role','tab'); b.dataset.id = id;
-      b.innerHTML = `${label} <small>${n}</small>`;
-      b.onclick = () => show(id);
-      tabs.appendChild(b);
-    };
-    addTab('all', 'Все работы', total);
-    WORKS.forEach(w => addTab(w.id, short(w.title), w.photos.length));
-
-    WORKS.forEach((w, i) => {
-      const big = isV3 && i === 0;
-      const c = document.createElement('div');
-      c.className = 'cat' + (big ? ' big' : '');
-      c.onclick = () => show(w.id);
-      c.innerHTML = `<div class="ph"><img src="${src(w, w.photos[0])}" alt="${w.title}"></div>
-        <div class="cap"><b>${w.title}</b>
-        <span>${w.photos.length} фото · ${big ? 'открыть подборку' : 'смотреть'}<i>→</i></span></div>`;
-      grid.appendChild(c);
-    });
-    const cta = document.createElement('div'); cta.className = 'cat-cta';
-    cta.innerHTML = `<div><h3 class="h3">Нужна похожая работа?</h3><p>Напишите нам.</p></div><a class="btn btn-primary" href="#contacts">Написать</a>`;
-    grid.appendChild(cta);
-
-    function show(id){
-      tabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.id === id));
-      tabs.scrollLeft = tabs.querySelector('.active').offsetLeft - 20; // на телефоне вкладки листаются вбок
-      if (id === 'all') { grid.hidden = false; wrap.hidden = true; return; }
-      const w = WORKS.find(x => x.id === id);
-      sec.querySelector('.g-title').textContent = w.title;
-      sec.querySelector('.g-desc').textContent = w.desc;
-      gal.innerHTML = w.photos.map(p => `<figure><img src="${src(w,p)}" alt="${w.title}"></figure>`).join('');
-      grid.hidden = true; wrap.hidden = false;
+// блёстки: точки на поверхности половинок, мерцают в зависимости от угла взгляда и времени
+const glitterMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  uniforms:{ uTime:{ value:0 }, uScale:{ value:1 } },
+  vertexShader:`attribute vec3 aCol; attribute float aSeed; attribute vec3 aNorm; uniform float uTime; uniform float uScale;
+    varying vec3 vCol; varying float vB;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position + aNorm * .03, 1.);
+      vec3 n = normalize(normalMatrix * aNorm); vec3 vd = normalize(-mv.xyz);
+      float facing = clamp(dot(n, vd), 0., 1.);
+      float tw = .5 + .5 * sin(uTime * (1.5 + aSeed * 2.5) + aSeed * 40.);
+      vB = pow(tw, 6.) * (.6 + 1.1 * pow(facing, 3.)) + .16 * facing; vCol = aCol;
+      gl_PointSize = (1.3 + 2.6 * aSeed * aSeed) * uScale * (180. / -mv.z); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader:`varying vec3 vCol; varying float vB;
+    void main(){ vec2 p = gl_PointCoord - .5; float d = length(p);
+      float star = max(0., 1. - d * 2.2) + max(0., .9 - abs(p.x) * 14.) * max(0., .5 - abs(p.y)) + max(0., .9 - abs(p.y) * 14.) * max(0., .5 - abs(p.x));
+      if (star <= .01) discard; gl_FragColor = vec4(vCol * vB * star, 1.); }`
+});
+function makeGlitter(meshes, count){
+  const pos = [], nor = [], colr = [], seed = [];
+  const pal = [[1,1,1],[1,.92,.6],[.75,.95,1],[1,.75,.95],[.8,1,.8]];
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+  for (const m of meshes){
+    const g = m.geometry, P = g.attributes.position, I = g.index, nt = I.count / 3, areas = new Float32Array(nt); let tot = 0;
+    for (let t = 0; t < nt; t++){ a.fromBufferAttribute(P, I.getX(t*3)); b.fromBufferAttribute(P, I.getX(t*3+1)); c.fromBufferAttribute(P, I.getX(t*3+2));
+      tot += b.sub(a).cross(c.sub(a)).length() / 2; areas[t] = tot; }
+    for (let k = 0; k < count; k++){
+      const r = Math.random() * tot; let lo = 0, hi = nt - 1; while (lo < hi){ const mid = (lo + hi) >> 1; if (areas[mid] < r) lo = mid + 1; else hi = mid; }
+      a.fromBufferAttribute(P, I.getX(lo*3)); b.fromBufferAttribute(P, I.getX(lo*3+1)); c.fromBufferAttribute(P, I.getX(lo*3+2));
+      let u = Math.random(), v = Math.random(); if (u + v > 1){ u = 1 - u; v = 1 - v; }
+      const p = a.clone().add(b.clone().sub(a).multiplyScalar(u)).add(c.clone().sub(a).multiplyScalar(v));
+      n.copy(b).sub(a).cross(c.clone().sub(a)).normalize();
+      pos.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); colr.push(...pal[(Math.random() * pal.length) | 0]); seed.push(Math.random());
     }
-    show('all');
-  });
-  // 3D-примерочная: окно грузится, когда до него доходит прокрутка (только на компьютере)
-  (() => {
-    const f = document.getElementById('tFrame'), phone = matchMedia('(max-width:767px)');
-    f.addEventListener('load', () => { try {   // шапку и заголовок примерочной прячем: они уже есть в блоке
-      const s = f.contentDocument.createElement('style');
-      s.textContent = '.wrap>header,.wrap>h1,.wrap>.lead{display:none} .wrap{padding-top:20px}';
-      f.contentDocument.head.appendChild(s);
-    } catch(e) {} });
-    const load = () => { if (!phone.matches && !f.src) f.src = f.dataset.src; };
-    new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, {rootMargin:'600px'}).observe(f.parentNode);
-    phone.addEventListener('change', load);
-  })();
-  // Меню на телефоне и планшете: кнопка открывает список разделов, выбор раздела закрывает его
-  (() => {
-    const h = document.querySelector('header'), b = h.querySelector('.burger');
-    b.onclick = () => b.setAttribute('aria-expanded', h.classList.toggle('open'));
-    h.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { h.classList.remove('open'); b.setAttribute('aria-expanded', false); }));
-  })();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aNorm', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('aCol', new THREE.Float32BufferAttribute(colr, 3)); g.setAttribute('aSeed', new THREE.Float32BufferAttribute(seed, 1));
+  return new THREE.Points(g, glitterMat);
+}
+
+// картинки-наклейки: проецируем вырезанного героя на свою половинку
+const texCache = {}, texLoader = new THREE.TextureLoader();
+function heroTex(n){ return texCache[n] ||= new Promise(r => texLoader.load(`h/${num(n)}.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; r(t); })); }
+const tokens = { L:0, R:0 }, shown = { L:-1, R:-1 };
+async function updateDecal(side){
+  const n = st['hero' + side], mesh = side === 'L' ? baseL : baseR;
+  if (!mesh || shown[side] === n) return; shown[side] = n;
+  const my = ++tokens[side];
+  if (decals[side]){ root.remove(decals[side]); decals[side].geometry.dispose(); decals[side] = null; }
+  if (!n) return;
+  const tex = await heroTex(n); if (my !== tokens[side]) return;
+  const asp = tex.image.width / tex.image.height, S = 8.2, { p, nrm } = spot[side];
+  const size = new THREE.Vector3(asp >= 1 ? S : S * asp, asp >= 1 ? S / asp : S, 6);
+  const o = new THREE.Object3D(); o.position.copy(p); o.lookAt(p.clone().add(nrm));
+  const d = new THREE.Mesh(new DecalGeometry(mesh, p, o.rotation, size), new THREE.MeshPhysicalMaterial({ map:tex, transparent:true, alphaTest:.05, depthWrite:false,
+    polygonOffset:true, polygonOffsetFactor:-4, roughness:.2, clearcoat:1, clearcoatRoughness:.06, envMapIntensity:.6 }));
+  d.renderOrder = 2; decals[side] = d; root.add(d);
+}
+
+function render(){
+  // шаги
+  $$('.step').forEach(s => s.hidden = +s.dataset.s !== st.step);
+  $$('#steps button').forEach(b => b.classList.toggle('on', +b.dataset.s === st.step));  // вкладки: любую можно открыть сразу
+  $('#back').hidden = true; $('#next').hidden = st.step === 4;
+  $('#grid').classList.toggle('locked', !st.ready); who.classList.toggle('done', st.ready);
+  $('.who-f').hidden = st.ready; $('.who-s').hidden = !st.ready;
+  $('#wPat').textContent = st.pat.trim(); $('#wDoc').textContent = st.doc.trim() ? ' · врач ' + st.doc.trim() : '';
+  // выбор
+  $$('#swPaw button').forEach(b => b.classList.toggle('on', b.dataset.k === st.paw));
+  $$('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m === st.mode));
+  $('#m1').hidden = st.mode !== '1'; $('#m2').hidden = st.mode !== '2'; $('#mr').hidden = st.mode !== 'r';
+  for (const [id, k] of [['#sw1', 'c1'], ['#swL', 'cL'], ['#swR', 'cR']]) $$(id + ' button').forEach(b => b.classList.toggle('on', b.dataset.k === st[k]));
+  const pic = n => n ? `<img src="h/${num(n)}.webp" alt="">` : '<span class="ph"></span>';
+  view.classList.toggle('pics', st.step === 3);
+  $('#pick').innerHTML = ['R', 'L'].map(s => `<button data-side="${s}" class="${st.side === s ? 'on' : ''}">${pic(st['hero' + s])}<span><b>${s === 'L' ? 'Левая' : 'Правая'}</b>${heroTxt(st['hero' + s])}</span></button>`).join('');
+  $$('#heroes button').forEach(b => b.classList.toggle('on', +b.dataset.h === st['hero' + st.side]));
+  $('#same').textContent = st.side === 'L' ? 'Поставить такую же на правую' : 'Поставить такую же на левую';
+  const L = lines();
+  $('#final').innerHTML = L.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  $('#fsum').innerHTML = $('#sum').innerHTML = L.filter(([a]) => a !== 'Пациент' && a !== 'Врач').map(([a, b]) => `${a}: <b>${b}</b>`).join(' · ');
+  // 3D
+  matPaw.color.set(paw(st.paw)[3]);
+  rbU.uRainbow.value = st.mode === 'r' ? 1 : 0;
+  const setCol = (m, k) => { const c = new THREE.Color(col(k)[3]); m.color.copy(c);
+    if (st.mode === 'r') m.emissive.setRGB(0, 0, 0); else m.emissive.copy(c).multiplyScalar(k === 'clear' ? .04 : .16);
+    m.opacity = st.mode !== 'r' && k === 'clear' ? .45 : .96; m.roughness = k === 'clear' ? .05 : .12; };
+  setCol(matL, st.mode === '2' ? st.cL : st.c1); setCol(matR, st.mode === '2' ? st.cR : st.c1);
+  if (glitterPts) glitterPts.visible = st.glitter;
+  updateDecal('L'); updateDecal('R');
+}
+
+// камера: вид сверху и покачивание на ±30°
+let center = new THREE.Vector3(), radius = 60, rock = true, rockT0 = 0;
+const clock = new THREE.Clock();
+// расстояние камеры: в узком высоком окне (телефон, развёрнуто) отъезжаем дальше, чтобы модель влезла по ширине
+const camDist = () => radius * 3.1 * Math.max(1, .9 / Math.max(.3, camera.aspect));
+function topPos(a){ const d = camDist(); return new THREE.Vector3(center.x + Math.sin(a) * d, center.y, center.z + Math.cos(a) * d); }
+function setView(v, user = true){
+  if (v === 'top'){ rock = false; camera.position.copy(topPos(0)); }
+  if (v === 'rock'){ rock = !rock || !user; if (rock){ rockT0 = clock.getElapsedTime(); camera.position.copy(topPos(0)); } }
+  $$('.vbtns button').forEach(b => b.classList.toggle('on', b.dataset.v === 'rock' && rock));
+  camera.up.set(0, 1, 0); controls.target.copy(center); controls.update();
+}
+$('.vbtns').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.v) setView(b.dataset.v); };
+function toggleBig(on = !isBig()){
+  $('#grid').classList.toggle('big', on); document.body.classList.toggle('noscroll', on);
+  $('#full span').textContent = on ? 'Свернуть' : 'Развернуть';
+  $('#full svg path').setAttribute('d', on ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
+}
+$('#full').onclick = () => toggleBig();
+let touched = false;  // модель взяли пальцем или мышкой — больше сами её не крутим
+controls.addEventListener('start', () => { touched = true; if (rock){ rock = false; $$('.vbtns button').forEach(b => b.classList.remove('on')); } });
+
+function resize(){ const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+  if (window.__ready && !rock){ const off = camera.position.clone().sub(controls.target); off.setLength(camDist()); camera.position.copy(controls.target).add(off); controls.update(); }
+  controls.maxDistance = Math.max(320, camDist() * 1.4);
+  glitterMat.uniforms.uScale.value = r.height / 600 * Math.min(2, devicePixelRatio); }
+new ResizeObserver(resize).observe(view);
+
+(async () => {
+  const names = ['baseL', 'baseR', 'screw', 'paws', 'model']; let done = 0;
+  // «базис левый» в файлах лаборатории назван по экрану; у пациента это правая сторона (смотрим на зубы снизу, резцы вверху)
+  const [gR, gL, gS, gP, gM] = await Promise.all(names.map(n => loadMesh(n, () => { done++; $('#bar').style.width = (done / names.length * 100) + '%'; })));
+  const model = new THREE.Mesh(gM, matModel); root.add(model);
+  root.add(new THREE.Mesh(gS, matScrew), new THREE.Mesh(gP, matPaw));
+  baseL = new THREE.Mesh(gL, matL); baseR = new THREE.Mesh(gR, matR); root.add(baseL, baseR);
+  baseL.renderOrder = baseR.renderOrder = 1;
+  glitterPts = makeGlitter([baseL, baseR], 2800); glitterPts.renderOrder = 3; root.add(glitterPts);
+  // место наклейки на каждой половинке: середина её видимой сверху стороны
+  for (const [s, m, g] of [['L', baseL, gL], ['R', baseR, gR]]){
+    g.computeBoundingBox(); const bb = g.boundingBox, c = bb.getCenter(new THREE.Vector3());
+    const hit = new THREE.Raycaster(new THREE.Vector3(c.x, c.y - 1.2, bb.max.z + 30), new THREE.Vector3(0, 0, -1)).intersectObject(m)[0];
+    const nrm = hit ? hit.face.normal.clone().normalize() : new THREE.Vector3(0, 0, 1); if (nrm.z < 0) nrm.negate();
+    spot[s] = { p: hit ? hit.point : c, nrm };
+  }
+  const box = new THREE.Box3().setFromObject(baseL).union(new THREE.Box3().setFromObject(baseR));
+  center = box.getCenter(new THREE.Vector3()); center.z += 2;
+  radius = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere()).radius;
+  key.position.set(center.x - 60, center.y + 40, center.z + 120); fill.position.set(center.x + 80, center.y - 60, center.z + 40);
+  setView('rock', false); render(); $('#ld').remove(); window.__ready = true;
+})();
+
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(); glitterMat.uniforms.uTime.value = t; rbU.uTime.value = t;
+  if (rock) camera.position.copy(topPos(Math.sin((t - rockT0) * .55) * Math.PI / 6));
+  controls.update(); renderer.render(scene, camera);
+});
+
+function exportCanvas(){
+  const src = renderer.domElement, W = 1200, H = Math.round(W * src.height / src.width), L = lines(), F = 190 + 46 * L.length;
+  const c = document.createElement('canvas'); c.width = W; c.height = H + F; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(W/2, H*.38, 10, W/2, H*.45, W*.75); gr.addColorStop(0, '#2A3238'); gr.addColorStop(.55, '#151A1E'); gr.addColorStop(1, '#0B0D0F');
+  x.fillStyle = gr; x.fillRect(0, 0, W, H + F); x.drawImage(src, 0, 0, W, H);
+  x.textAlign = 'left'; let y = H + 40;
+  x.fillStyle = '#FFFFFF'; x.font = '600 42px Manrope, Arial'; x.fillText('Аппарат Марко Росса', 70, y += 30); y += 24;
+  for (const [a, b] of L){ y += 46; x.fillStyle = '#9FB3BD'; x.font = '500 28px Manrope, Arial'; x.fillText(a, 70, y);
+    x.fillStyle = '#FFFFFF'; x.font = '600 30px Manrope, Arial'; x.fillText(b, 260, y); }
+  x.fillStyle = '#6E8794'; x.font = '500 22px Manrope, Arial'; x.fillText('PANINSKIY Digital Lab', 70, H + F - 36);
+  return c;
+}
+window.exportCanvas = exportCanvas;
+window.__angle = (a, tilt = 0) => { rock = false; const d = camDist(); camera.position.set(center.x + Math.sin(a) * d, center.y - Math.sin(tilt) * d, center.z + Math.cos(a) * Math.cos(tilt) * d); controls.update(); };
+$('#save').onclick = async () => download(await pngBlob());
+render();
 </script>
-</body>
-</html>
+</body></html>
