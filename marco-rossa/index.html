@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Аппарат Марко Росса с индивидуальным дизайном — PANINSKIY Digital Lab</title>
-<meta name="description" content="Аппараты Марко Росса для детей по вашим сканам. Цвет основы, блёстки и картинки — примерьте дизайн в 3D.">
+<meta name="description" content="Аппараты Марко Росса для детей по вашим сканам. Цвет базиса, блёстки и картинки — примерьте дизайн в 3D.">
 <!-- Страница для рассылки врачам, v3 по ТЗ (09.12.2026): 3D-примерочная на первом экране, галерея, условия, заявка.
      Прежние версии — архив_вариантов/. Логика примерочной и формы — app.js. -->
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -153,6 +153,9 @@
   .contacts li{padding:12px 0;border-top:1px solid var(--d-line);display:grid;grid-template-columns:110px 1fr}
   .contacts span{color:var(--d-muted)}
   .contacts a{color:var(--d-head)}
+  .msg{margin-top:32px}
+  .msg p{font-size:15px;color:var(--d-muted)}
+  .msg-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
   form{display:grid;gap:18px}
   .topic{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
   .topic b{color:var(--d-head);font-weight:500}
@@ -229,6 +232,7 @@
     .steps span{grid-column:2}
     .about p{font-size:16px;line-height:25px}
     form .btn{justify-self:stretch}
+    .msg-row{flex-direction:column}.msg-row .btn{width:100%}
     footer .container{flex-direction:column;text-align:center}
   }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
@@ -258,7 +262,7 @@
       <p class="p1">Мы изготавливаем аппараты для детей по вашим сканам.</p>
     </div>
     <figure class="hero-media">
-      <img id="heroImg" src="img/hero_start.webp" data-anim="img/hero_demo.webp" data-final="img/hero_final.webp" width="840" height="560" alt="3D-модель аппарата: меняется цвет основы, появляются блёстки и картинка">
+      <img id="heroImg" src="img/hero_start.webp" data-anim="img/hero_demo.webp" data-final="img/hero_final.webp" width="840" height="560" alt="3D-модель аппарата: меняется цвет базиса, появляются блёстки и картинка">
       <figcaption><a href="#tryon">Примерить свой вариант <span aria-hidden="true">→</span></a></figcaption>
     </figure>
     <div class="cta">
@@ -269,7 +273,7 @@
       <ul class="facts">
         <li>7–10 рабочих дней</li><li>Доставка</li><li>Связь с техником</li>
       </ul>
-      <p class="p2">У нас большой выбор оттенков, блёсток и картинок с любимыми героями. Можно оставить основу однотонной или сочетать два цвета. В 3D-примерочной удобно сравнить варианты и показать их ребёнку прямо на приёме.</p>
+      <p class="p2">У нас большой выбор оттенков, блёсток и картинок с любимыми героями. Можно оставить базис однотонным или сочетать два цвета. В 3D-примерочной удобно сравнить варианты и показать их ребёнку прямо на приёме.</p>
     </div>
   </div>
 </section>
@@ -280,13 +284,13 @@
     <p class="lead">Так выглядят готовые аппараты с разными вариантами оформления.</p>
     <div class="gal" id="gal">
       <figure><button class="tile" type="button" data-big="img/cut/two.webp" aria-label="Открыть крупно"><img src="img/cut/two.webp" alt="Жёлтая и красная половинки с блёстками и картинкой"></button>
-        <figcaption>Жёлтая и красная основа с блёстками, картинка<a href="#tryon" data-preset="two">Примерить этот дизайн</a></figcaption></figure>
-      <figure><button class="tile" type="button" data-big="img/cut/blue.webp" aria-label="Открыть крупно"><img src="img/cut/blue.webp" alt="Синяя основа с блёстками, синие лапки"></button>
-        <figcaption>Синяя основа с блёстками, синие лапки<a href="#tryon" data-preset="blue">Примерить этот дизайн</a></figcaption></figure>
-      <figure><button class="tile" type="button" data-big="img/cut/pink.webp" aria-label="Открыть крупно"><img src="img/cut/pink.webp" alt="Розовая основа с блёстками"></button>
-        <figcaption>Розовая основа с блёстками<a href="#tryon" data-preset="pink">Примерить этот дизайн</a></figcaption></figure>
-      <figure><button class="tile" type="button" data-big="img/cut/red_side.webp" aria-label="Открыть крупно"><img src="img/cut/red_side.webp" alt="Красная основа, золотые лапки"></button>
-        <figcaption>Красная основа, золотые лапки<a href="#tryon" data-preset="red">Примерить этот дизайн</a></figcaption></figure>
+        <figcaption>Жёлтый и красный базис с блёстками, картинка<a href="#tryon" data-preset="two">Примерить этот дизайн</a></figcaption></figure>
+      <figure><button class="tile" type="button" data-big="img/cut/blue.webp" aria-label="Открыть крупно"><img src="img/cut/blue.webp" alt="Синий базис с блёстками, синие лапки"></button>
+        <figcaption>Синий базис с блёстками, синие лапки<a href="#tryon" data-preset="blue">Примерить этот дизайн</a></figcaption></figure>
+      <figure><button class="tile" type="button" data-big="img/cut/pink.webp" aria-label="Открыть крупно"><img src="img/cut/pink.webp" alt="Розовый базис с блёстками"></button>
+        <figcaption>Розовый базис с блёстками<a href="#tryon" data-preset="pink">Примерить этот дизайн</a></figcaption></figure>
+      <figure><button class="tile" type="button" data-big="img/cut/red_side.webp" aria-label="Открыть крупно"><img src="img/cut/red_side.webp" alt="Красный базис, золотые лапки"></button>
+        <figcaption>Красный базис, золотые лапки<a href="#tryon" data-preset="red">Примерить этот дизайн</a></figcaption></figure>
     </div>
     <p class="count" id="count">1 / 4</p>
   </div>
@@ -314,16 +318,16 @@
         
 
         <div class="row">
-          <div class="lbl">Основа</div>
+          <div class="lbl">Базис</div>
           <div>
-            <div class="seg" id="mode" role="group" aria-label="Цвет основы">
+            <div class="seg" id="mode" role="group" aria-label="Цвет базиса">
               <button data-m="1" type="button">Один цвет</button><button data-m="2" type="button">Два цвета</button><button data-m="r" type="button">Радуга</button>
             </div>
             <div class="seg" id="sideC" role="group" aria-label="Какую половинку красим" style="margin-top:10px">
               <button data-s="R" type="button">Правая половинка</button><button data-s="L" type="button">Левая половинка</button>
             </div>
             <div class="sw" id="swBase" style="margin-top:12px"></div>
-            <p class="sub" id="rbNote" hidden>Цвета палитры переливаются по всей основе.</p>
+            <p class="sub" id="rbNote" hidden>Цвета палитры переливаются по всему базису.</p>
           </div>
         </div>
         <div class="row">
@@ -399,10 +403,13 @@
     <div>
       <h2 class="h2">Обсудить заказ</h2>
       <p class="lead">Оставьте контакты — мы свяжемся с вами, уточним стоимость и сроки изготовления.</p>
-      <ul class="contacts">
-        <li><span>Техник</span><a href="https://t.me/Hodjiro" target="_blank" rel="noopener">Telegram @Hodjiro</a></li>
-        <li><span>Группа</span><a href="https://vk.com/paninskydl" target="_blank" rel="noopener">ВКонтакте vk.com/paninskydl</a></li>
-      </ul>
+      <div class="msg">
+        <p>Или напишите нам:</p>
+        <div class="msg-row">
+          <a class="btn btn-ghost" href="https://t.me/Hodjiro" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="btn btn-ghost" href="https://vk.me/paninskydl" target="_blank" rel="noopener">Написать во ВКонтакте</a>
+        </div>
+      </div>
     </div>
     <form id="form" novalidate>
       <div class="topic"><span>Вы запрашиваете: <b id="topicT">заказ аппарата</b></span>

@@ -61,9 +61,9 @@ $('#reset').onclick = () => { stopDemo(); st = START(); userDesign = false; rend
 
 const heroTxt = n => n ? `№ ${n}` : 'без рисунка';
 function lines(){
-  let base = st.mode === 'r' ? 'радуга' : st.mode === '2' ? `правая половинка ${col(st.cR)[2]}, левая ${col(st.cL)[2]}` : col(st.c1)[2];
+  let base = st.mode === 'r' ? 'радуга' : st.mode === '2' ? `правая половинка ${col(st.cR)[2]}, левая ${col(st.cL)[2]}` : col(st.c1)[1].toLowerCase();
   const pics = st.heroL === st.heroR ? (st.heroL ? `№ ${st.heroL} на обеих половинках` : 'без рисунка') : `правая ${heroTxt(st.heroR)}, левая ${heroTxt(st.heroL)}`;
-  return [['Основа', base], ['Блёстки', st.glitter ? 'есть' : 'нет'], ['Картинки', pics], ['Лапки', paw(st.paw)[2]]];
+  return [['Базис', base], ['Блёстки', st.glitter ? 'есть' : 'нет'], ['Картинки', pics], ['Лапки', paw(st.paw)[2]]];
 }
 const designText = () => 'Аппарат Марко Росса\n' + lines().map(([a, b]) => `${a}: ${b}`).join('\n');
 async function copy(text){ try { await navigator.clipboard.writeText(text); return true; } catch(e){ return false; } }
@@ -174,7 +174,7 @@ async function updateDecal(side){
     polygonOffset:true, polygonOffsetFactor:-4, roughness:.2, clearcoat:1, clearcoatRoughness:.06, envMapIntensity:.6, opacity: reduce ? 1 : 0 }));
   d.renderOrder = 2; decals[side] = d; root.add(d);
 }
-// плавные переходы: цвет основы, блёстки и картинка меняются мягко, без вспышек
+// плавные переходы: цвет базиса, блёстки и картинка меняются мягко, без вспышек
 const target = { L:new THREE.Color(), R:new THREE.Color(), glit:0 };
 function apply3D(){
   matPaw.color.set(paw(st.paw)[3]);
