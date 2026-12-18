@@ -5,8 +5,6 @@ import { OrbitControls } from './lib/OrbitControls.js';
 import { DecalGeometry } from './lib/DecalGeometry.js';
 import { RoomEnvironment } from './lib/RoomEnvironment.js';
 
-// Ключ Web3Forms для отправки заявок на почту лаборатории. Пока пусто — форма честно предлагает написать технику.
-const FORM_KEY = '';
 
 const COLORS = [['red','Красный','красная','#C8162A'],['pink','Розовый','розовая','#E64E9C'],['purple','Фиолетовый','фиолетовая','#7A3CC4'],
   ['blue','Синий','синяя','#1A47C8'],['lightblue','Голубой','голубая','#3FB2EA'],['green','Зелёный','зелёная','#22A048'],
@@ -317,41 +315,15 @@ $('#lb').onclick = e => { if (e.target.id === 'lb' || e.target.id === 'lbX') clo
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#lb').hidden) closeLb(); });
 $('#gal').addEventListener('scroll', () => { const g = $('#gal'), w = g.firstElementChild.offsetWidth + 12; $('#count').textContent = `${Math.min(4, Math.round(g.scrollLeft / w) + 1)} / 4`; }, { passive:true });
 
-// ---------- заявка ----------
-const TOPICS = { order:['заказ аппарата', 'Оставить заявку'], price:['стоимость', 'Запросить стоимость'] };
-let topic = 'order', attach = true;
-function setTopic(t){ topic = t; $('#topicT').textContent = TOPICS[t][0]; $('#submit').textContent = TOPICS[t][1];
-  $$('#topicSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
-$$('[data-topic]').forEach(a => a.addEventListener('click', () => setTopic(a.dataset.topic)));
-$('#topicSeg').onclick = e => { const b = e.target.closest('button'); if (b) setTopic(b.dataset.t); };
+// ---------- связь: заявки ведём в Telegram (решение Карины 18.12.2026, без формы на сайте) ----------
+let attach = true;
 function renderDesign(){
   const d = $('#design');
-  if (!userDesign){ d.innerHTML = `<div class="ttl">Дизайн не выбран</div><p>Можно оставить заявку без него или <a href="#tryon">подобрать в примерочной</a>.</p>`; return; }
-  d.innerHTML = `<label class="ttl"><input type="checkbox" id="att" ${attach ? 'checked' : ''}> Приложить выбранный дизайн</label><p>${lines().map(([a, b]) => `${a}: ${b}`).join(' · ')}</p>`;
-  $('#att').onchange = e => { attach = e.target.checked; };
+  if (!userDesign){ d.innerHTML = `<div class="ttl">Дизайн не выбран</div><p>Можно написать без него или <a href="#tryon">подобрать в примерочной</a>.</p>`; return; }
+  d.innerHTML = `<div class="ttl">Ваш дизайн</div><p>${lines().map(([a, b]) => `${a}: ${b}`).join(' · ')}</p>` +
+    `<p>По кнопке «Написать в Telegram» описание скопируется — вставьте его в чат технику.</p>`;
 }
-function status(kind, html){ const s = $('#status'); s.className = 'status ' + kind; s.innerHTML = html; s.hidden = false; }
-$('#form').onsubmit = async e => {
-  e.preventDefault();
-  const f = e.target, name = f.name.value.trim(), phone = f.phone.value.trim(), comment = f.comment.value.trim();
-  if (!name || !phone){ status('err', 'Укажите имя и телефон.'); (name ? f.phone : f.name).focus(); return; }
-  const text = [`Тема: ${TOPICS[topic][0]}`, `Имя: ${name}`, `Телефон: ${phone}`, comment && `Комментарий: ${comment}`,
-    userDesign && attach ? '\n' + designText() : 'Дизайн: не выбран'].filter(Boolean).join('\n');
-  if (!FORM_KEY){   // отправка на почту ещё не подключена — не делаем вид, что заявка ушла
-    const ok = await copy(text);
-    status('info', `Онлайн-отправка заявок пока не подключена. ${ok ? 'Текст заявки скопирован — ' : ''}отправьте его технику: <a href="https://t.me/Hodjiro" target="_blank" rel="noopener">Telegram @Hodjiro</a>.`);
-    return;
-  }
-  const btn = $('#submit'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Отправляем…';
-  try {
-    const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' },
-      body: JSON.stringify({ access_key:FORM_KEY, subject:`Заявка с сайта: ${TOPICS[topic][0]} (Марко Росса)`, from_name:'paninskiy-lab.ru', message:text }) });
-    const j = await r.json(); if (!r.ok || !j.success) throw new Error(j.message || r.status);
-    status('ok', 'Заявка отправлена. Мы свяжемся с вами.'); f.reset(); setTopic(topic);
-  } catch(err){
-    status('err', 'Не удалось отправить заявку. Попробуйте ещё раз или напишите технику: <a href="https://t.me/Hodjiro" target="_blank" rel="noopener">Telegram @Hodjiro</a>.');
-  } finally { btn.disabled = false; btn.textContent = label; }
-};
+$('#tgBtn').addEventListener('click', () => { if (userDesign) copy(designText()).then(ok => ok && toast('Описание дизайна скопировано — вставьте в чат')); });
 
-setTopic('order'); render();
+render();
 if (!window.WebGLRenderingContext){ $('#fail').hidden = false; $('#panel').hidden = true; } else init();

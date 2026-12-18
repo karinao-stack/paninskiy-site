@@ -156,7 +156,13 @@
   .msg{margin-top:32px}
   .msg p{font-size:15px;color:var(--d-muted)}
   .msg-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
-  form{display:grid;gap:18px}
+  .form{display:grid;gap:18px}
+  .fnote{font-size:13px;line-height:19px;color:var(--d-muted)}
+  .yf{position:fixed;inset:0;z-index:80;background:rgba(6,9,11,.82);display:flex;align-items:center;justify-content:center;padding:24px}
+  .yf[hidden]{display:none}
+  .yf-box{position:relative;width:min(640px,100%);height:min(860px,100%);background:#fff;border-radius:20px;overflow:hidden}
+  .yf-box iframe{width:100%;height:100%;border:0}
+  .yf-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#EEF3F5;color:#173F51;font-size:24px;line-height:1;z-index:2}
   .topic{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
   .topic b{color:var(--d-head);font-weight:500}
   label{display:grid;gap:8px;font-size:14px;color:var(--d-muted)}
@@ -174,7 +180,11 @@
   .status.err{background:rgba(232,98,98,.12);color:#F3B5B5}
   .status.info{background:rgba(255,255,255,.05);color:var(--d-text)}
   .status a{color:var(--turq)}
-  form .btn{justify-self:start}
+  .form .btn{justify-self:start}
+  .consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:19px;color:var(--d-muted)}
+  .consent input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--turq)}
+  .consent a{color:var(--d-text)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
   footer{background:var(--graphite);color:var(--d-muted);border-top:1px solid var(--d-line);padding:28px 0 36px;font-size:13px}
   footer .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -231,7 +241,8 @@
     .steps li:before{margin:3px 0 0}
     .steps span{grid-column:2}
     .about p{font-size:16px;line-height:25px}
-    form .btn{justify-self:stretch}
+    .form .btn{justify-self:stretch}
+    .yf{padding:0}.yf-box{border-radius:0;height:100%}
     .msg-row{flex-direction:column}.msg-row .btn{width:100%}
     footer .container{flex-direction:column;text-align:center}
   }
@@ -380,7 +391,7 @@
   <div class="container">
     <h2 class="h2">Как заказать аппарат</h2>
     <ol class="steps">
-      <li><b>Свяжитесь с нами</b><span>Оставьте заявку на сайте или напишите нам.</span></li>
+      <li><b>Свяжитесь с нами</b><span>Напишите технику в Telegram.</span></li>
       <li><b>Передайте скан</b><span>Укажите требования к конструкции. Если уже подобрали оформление, приложите выбранный вариант.</span></li>
       <li><b>Согласуйте заказ</b><span>Мы уточним детали, стоимость и срок изготовления.</span></li>
       <li><b>Получите аппарат</b><span>Изготовим аппарат и отправим в удобный пункт выдачи.</span></li>
@@ -402,25 +413,13 @@
   <div class="container req" id="contacts">
     <div>
       <h2 class="h2">Обсудить заказ</h2>
-      <p class="lead">Оставьте контакты — мы свяжемся с вами, уточним стоимость и сроки изготовления.</p>
-      <div class="msg">
-        <p>Или напишите нам:</p>
-        <div class="msg-row">
-          <a class="btn btn-ghost" href="https://t.me/Hodjiro" target="_blank" rel="noopener">Написать в Telegram</a>
-          <a class="btn btn-ghost" href="https://vk.me/paninskydl" target="_blank" rel="noopener">Написать во ВКонтакте</a>
-        </div>
+      <p class="lead">Напишите технику в Telegram — уточним детали, стоимость и сроки изготовления.</p>
+      <div class="msg-row" style="margin-top:28px">
+        <a class="btn btn-primary" id="tgBtn" href="https://t.me/Hodjiro" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="https://vk.me/paninskydl" target="_blank" rel="noopener">Написать во ВКонтакте</a>
       </div>
     </div>
-    <form id="form" novalidate>
-      <div class="topic"><span>Вы запрашиваете: <b id="topicT">заказ аппарата</b></span>
-        <div class="seg" id="topicSeg" role="group" aria-label="Тема заявки"><button type="button" data-t="order">Заказ</button><button type="button" data-t="price">Стоимость</button></div></div>
-      <label>Ваше имя<input name="name" autocomplete="name" required></label>
-      <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label>Комментарий (необязательно)<textarea name="comment" placeholder="Требования к конструкции, вопросы"></textarea></label>
-      <div class="design" id="design"></div>
-      <div class="status" id="status" role="status" aria-live="polite" hidden></div>
-      <button class="btn btn-primary" id="submit" type="submit">Оставить заявку</button>
-    </form>
+    <div class="design" id="design"></div>
   </div>
 </section>
 
